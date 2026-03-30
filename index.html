@@ -1,0 +1,2730 @@
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>LearnLoop — Learn, Share, Earn</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    darkMode: 'class',
+    theme: {
+      extend: {
+        fontFamily: {
+          display: ['Outfit', 'system-ui', 'sans-serif'],
+          sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif']
+        },
+        colors: {
+          brand: {
+            50:'#eef2ff',100:'#e0e7ff',200:'#c7d2fe',300:'#a5b4fc',400:'#818cf8',500:'#6366f1',600:'#4f46e5',700:'#4338ca',800:'#3730a3',900:'#312e81'
+          },
+          neon: {
+            400:'#22d3ee',500:'#06b6d4',600:'#0891b2'
+          },
+          ink: {
+            900:'#0b1020',950:'#070b18'
+          }
+        },
+        boxShadow: {
+          'glow':'0 0 40px rgba(99,102,241,.35)',
+          'glow-soft':'0 8px 30px rgba(2,6,23,.25)'
+        },
+        backgroundImage: {
+          'mesh':'radial-gradient(1000px_600px_at_10%_10%,rgba(99,102,241,.25),transparent 60%),radial-gradient(800px_500px_at_90%_20%,rgba(34,211,238,.18),transparent 60%),radial-gradient(900px_600px_at_50%_100%,rgba(168,85,247,.18),transparent 60%)'
+        }
+      }
+    }
+  }
+</script>
+<style>
+  :root { --ring: 99 102 241; }
+  html,body { scroll-behavior: smooth; }
+  .glass {
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+  .story-card:hover .story-cta { transform: translateY(0); opacity:1; }
+  .story-cta { transform: translateY(8px); opacity:0; transition: all .25s ease; }
+  .hide-scrollbar::-webkit-scrollbar { display: none; }
+  .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  .gradient-text {
+    background: linear-gradient(90deg,#818cf8,#22d3ee,#a78bfa);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .shine {
+    position: relative; overflow: hidden;
+  }
+  .shine::after{
+    content:""; position:absolute; inset:-200% -50%; transform: rotate(18deg);
+    background: linear-gradient(90deg,transparent,rgba(255,255,255,.18),transparent);
+    animation: shine 3.5s infinite;
+  }
+  @keyframes shine { 0%{left:-60%} 100%{left:140%} }
+  .progress-ring { transform: rotate(-90deg); transform-origin: 50% 50%; }
+  .ticker {
+    animation: ticker 28s linear infinite;
+  }
+  @keyframes ticker {
+    from { transform: translateX(0); } to { transform: translateX(-50%); }
+  }
+  .floaty { animation: floaty 6s ease-in-out infinite; }
+  @keyframes floaty { 0%,100%{transform: translateY(0)} 50%{transform: translateY(-10px)} }
+  .pulse-dot { box-shadow: 0 0 0 0 rgba(34,211,238,.6); animation: pulse 2s infinite; }
+  @keyframes pulse { 0%{box-shadow:0 0 0 0 rgba(34,211,238,.6)} 70%{box-shadow:0 0 0 12px rgba(34,211,238,0)} 100%{box-shadow:0 0 0 0 rgba(34,211,238,0)} }
+  .ring-ink:focus { outline: none; box-shadow: 0 0 0 3px rgba(var(--ring), .4); }
+  .card-hover:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(2,6,23,.25); }
+  .card-hover { transition: transform .25s ease, box-shadow .25s ease; }
+  .premium-glow { box-shadow: 0 0 0 1px rgba(167,139,250,.6), 0 12px 40px rgba(167,139,250,.25); }
+</style>
+</head>
+<body class="bg-white text-slate-800 dark:bg-ink-950 dark:text-slate-100 font-sans antialiased selection:bg-brand-500/20">
+<!-- Background Mesh -->
+<div class="pointer-events-none fixed inset-0 -z-10 bg-mesh"></div>
+
+<!-- Top Notice Ticker -->
+<div class="relative overflow-hidden border-b border-white/10 dark:border-white/5 bg-gradient-to-r from-brand-600 via-brand-500 to-neon-500 text-white">
+  <div class="py-2 text-xs sm:text-sm font-medium">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center gap-4">
+        <span class="inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1">
+          <span class="h-2 w-2 rounded-full bg-white pulse-dot"></span> LIVE
+        </span>
+        <div class="relative overflow-hidden flex-1">
+          <div class="flex gap-10 whitespace-nowrap ticker">
+            <span>🎓 New: Class 10 Science One-Shot Notes — Free download</span>
+            <span>💸 Refer & Earn: Get ₹120 per successful signup</span>
+            <span>🚀 Publish your first story today and unlock Creator Badge</span>
+            <span>🧠 AI Skill Coach: Practice interview Qs with instant feedback</span>
+            <span>📈 Trending Idea: Micro-SaaS for tuitions — starter kit inside</span>
+            <span>🎓 New: Class 10 Science One-Shot Notes — Free download</span>
+            <span>💸 Refer & Earn: Get ₹120 per successful signup</span>
+            <span>🚀 Publish your first story today and unlock Creator Badge</span>
+            <span>🧠 AI Skill Coach: Practice interview Qs with instant feedback</span>
+            <span>📈 Trending Idea: Micro-SaaS for tuitions — starter kit inside</span>
+          </div>
+        </div>
+        <button id="closeTicker" class="ml-auto rounded-full bg-white/15 px-2 py-1 text-[10px] hover:bg-white/25">DISMISS</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Header -->
+<header class="sticky top-0 z-40 border-b border-slate-200/70 dark:border-white/5 bg-white/70 dark:bg-ink-900/50 glass">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="flex h-16 items-center justify-between">
+      <a href="#" class="group flex items-center gap-3">
+        <div class="relative h-9 w-9 overflow-hidden rounded-2xl bg-gradient-to-br from-brand-500 to-neon-500 shadow-glow">
+          <div class="absolute inset-0 opacity-70" style="background:conic-gradient(from 210deg, rgba(255,255,255,.25), transparent 40%, rgba(255,255,255,.25) 60%, transparent 80%)"></div>
+          <svg viewBox="0 0 24 24" class="absolute inset-0 m-auto h-5 w-5 text-white" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+          </svg>
+        </div>
+        <div class="leading-tight">
+          <p class="text-[11px] uppercase tracking-[0.25em] text-slate-500 dark:text-slate-400">Student Platform</p>
+          <p class="font-display text-lg font-bold tracking-tight">Learn<span class="gradient-text">Loop</span></p>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-1 text-sm font-medium">
+        <a href="#stories" class="px-3 py-2 rounded-xl hover:bg-slate-100 dark:hover:bg-white/5">Stories</a>
+        <a href="#business" class="px-3 py-2 rounded-xl hover:bg-slate-100 dark:hover:bg-white/5">Business & Skills</a>
+        <a href="#study" class="px-3 py-2 rounded-xl hover:bg-slate-100 dark:hover:bg-white/5">Study Zone</a>
+        <a href="#earn" class="px-3 py-2 rounded-xl hover:bg-slate-100 dark:hover:bg-white/5">Earn</a>
+        <a href="#premium" class="px-3 py-2 rounded-xl hover:bg-slate-100 dark:hover:bg-white/5">Premium</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button id="themeToggle" class="inline-flex h-9 w-9 items-center justify-center rounded-2xl border border-slate-200 dark:border-white/10 bg-white/60 dark:bg-white/5 hover:bg-white dark:hover:bg-white/10">
+          <svg id="iconSun" class="h-5 w-5 hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 4V2m0 20v-2M4.93 4.93l-1.41-1.41M19.48 19.48l-1.41-1.41M2 12h2m18 0h-2M4.93 19.07l-1.41 1.41M19.48 4.52l-1.41 1.41M12 8a4 4 0 100 8 4 4 0 000-8z"/></svg>
+          <svg id="iconMoon" class="h-5 w-5 block dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z"/></svg>
+        </button>
+
+        <button id="openSearch" class="hidden sm:inline-flex h-9 items-center gap-2 rounded-2xl border border-slate-200 dark:border-white/10 bg-white/60 dark:bg-white/5 px-3 text-sm hover:bg-white dark:hover:bg-white/10">
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          Search
+          <span class="ml-1 rounded-lg bg-slate-900/5 dark:bg-white/10 px-1.5 py-0.5 text-[10px]">/</span>
+        </button>
+
+        <div class="hidden md:flex items-center gap-2">
+          <button id="openLogin" class="rounded-2xl px-4 py-2 text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/5">Log in</button>
+          <button id="openSignup" class="shine relative inline-flex items-center gap-2 rounded-2xl bg-gradient-to-r from-brand-600 to-neon-500 px-4 py-2 text-sm font-semibold text-white shadow-glow">
+            Join Now
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="5 12h14"/><path d="M13 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+
+        <!-- Mobile menu button -->
+        <button id="openMenu" class="md:hidden inline-flex h-9 w-9 items-center justify-center rounded-2xl border border-slate-200 dark:border-white/10 bg-white/60 dark:bg-white/5">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div id="mobileMenu" class="md:hidden hidden border-t border-slate-200 dark:border-white/5 bg-white dark:bg-ink-900">
+    <div class="px-4 py-3 space-y-1 text-sm">
+      <a href="#stories" class="block rounded-xl px-3 py-2 hover:bg-slate-100 dark:hover:bg-white/5">Stories</a>
+      <a href="#business" class="block rounded-xl px-3 py-2 hover:bg-slate-100 dark:hover:bg-white/5">Business & Skills</a>
+      <a href="#study" class="block rounded-xl px-3 py-2 hover:bg-slate-100 dark:hover:bg-white/5">Study Zone</a>
+      <a href="#earn" class="block rounded-xl px-3 py-2 hover:bg-slate-100 dark:hover:bg-white/5">Earn</a>
+      <a href="#premium" class="block rounded-xl px-3 py-2 hover:bg-slate-100 dark:hover:bg-white/5">Premium</a>
+      <div class="pt-2 flex gap-2">
+        <button id="openLoginM" class="flex-1 rounded-2xl border border-slate-200 dark:border-white/10 px-3 py-2">Log in</button>
+        <button id="openSignupM" class="flex-1 rounded-2xl bg-gradient-to-r from-brand-600 to-neon-500 px-3 py-2 text-white">Join Now</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="relative overflow-hidden">
+  <div class="pointer-events-none absolute inset-0 -z-10">
+    <div class="absolute -top-24 -left-24 h-72 w-72 rounded-full bg-brand-500/30 blur-3xl"></div>
+    <div class="absolute top-1/3 -right-24 h-80 w-80 rounded-full bg-neon-500/25 blur-3xl"></div>
+    <div class="absolute -bottom-24 left-1/4 h-96 w-96 rounded-full bg-purple-500/20 blur-3xl"></div>
+  </div>
+
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-12 pb-8 lg:pt-20 lg:pb-16">
+    <div class="grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+      <!-- Left -->
+      <div class="lg:col-span-7">
+        <div class="inline-flex items-center gap-2 rounded-full border border-slate-200 dark:border-white/10 bg-white/60 dark:bg-white/5 px-3 py-1.5 text-xs font-medium">
+          <span class="inline-flex h-5 w-5 items-center justify-center rounded-full bg-gradient-to-br from-brand-500 to-neon-500 text-[10px] font-bold text-white">L</span>
+          Join 40,000+ students learning, sharing, and earning
+        </div>
+
+        <h1 class="mt-5 font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.05] tracking-tight">
+          Learn, Share, <span class="gradient-text">Earn</span>.
+          <span class="block text-slate-600 dark:text-slate-300 text-2xl sm:text-3xl lg:text-4xl font-semibold mt-3">
+            Turn your study notes, skills & stories into real income.
+          </span>
+        </h1>
+
+        <p class="mt-5 text-slate-600 dark:text-slate-300 max-w-2xl">
+          A student-first platform to publish your journey, access bite-sized business & skill modules, download quality notes, and unlock earnings through content, referrals and premium opportunities.
+        </p>
+
+        <div class="mt-6 flex flex-wrap items-center gap-3">
+          <button id="ctaJoin" class="shine relative inline-flex items-center gap-2 rounded-2xl bg-gradient-to-r from-brand-600 to-neon-500 px-5 py-3 text-base font-semibold text-white shadow-glow">
+            Start Earning
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 12h14"/><path d="M13 5l7 7-7 7"/></svg>
+          </button>
+          <button id="ctaExplore" class="inline-flex items-center gap-2 rounded-2xl border border-slate-300 dark:border-white/15 bg-white/70 dark:bg-white/5 px-5 py-3 text-base font-semibold hover:bg-white dark:hover:bg-white/10">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 19l8-16 8 16H4z"/></svg>
+            Explore Stories
+          </button>
+
+          <div class="ml-1 flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
+            <span class="inline-flex -space-x-2">
+              <img src="https://i.pravatar.cc/40?img=12" class="h-7 w-7 rounded-full ring-2 ring-white dark:ring-ink-900" alt="">
+              <img src="https://i.pravatar.cc/40?img=32" class="h-7 w-7 rounded-full ring-2 ring-white dark:ring-ink-900" alt="">
+              <img src="https://i.pravatar.cc/40?img=5" class="h-7 w-7 rounded-full ring-2 ring-white dark:ring-ink-900" alt="">
+            </span>
+            2.8k new creators this month
+          </div>
+        </div>
+
+        <!-- Proof chips -->
+        <div class="mt-7 grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="rounded-2xl border border-slate-200 dark:border-white/10 bg-white/60 dark:bg-white/5 p-3">
+            <p class="text-[11px] uppercase tracking-wide text-slate-500 dark:text-slate-400">Active learners</p>
+            <p class="font-display text-2xl font-bold">40,271</p>
+          </div>
+          <div class="rounded-2xl border border-slate-200 dark:border-white/10 bg-white/60 dark:bg-white/5 p-3">
+            <p class="text-[11px] uppercase tracking-wide text-slate-500 dark:text-slate-400">Stories shared</p>
+            <p class="font-display text-2xl font-bold">12,904</p>
+          </div>
+          <div class="rounded-2xl border border-slate-200 dark:border-white/10 bg-white/60 dark:bg-white/5 p-3">
+            <p class="text-[11px] uppercase tracking-wide text-slate-500 dark:text-slate-400">Points paid</p>
+            <p class="font-display text-2xl font-bold">₹7.2L</p>
+          </div>
+          <div class="rounded-2xl border border-slate-200 dark:border-white/10 bg-white/60 dark:bg-white/5 p-3">
+            <p class="text-[11px] uppercase tracking-wide text-slate-500 dark:text-slate-400">Study kits</p>
+            <p class="font-display text-2xl font-bold">3,112</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Interactive Preview -->
+      <div class="lg:col-span-5">
+        <div class="relative">
+          <!-- Floating badges -->
+          <div class="absolute -top-6 -left-6 z-10 hidden md:block">
+            <div class="floaty rounded-2xl border border-slate-200 dark:border-white/10 bg-white/70 dark:bg-white/5 p-3 shadow-glow-soft">
+              <div class="flex items-center gap-2 text-sm">
+                <span class="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-brand-500 to-neon-500 text-white">
+                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 2v20M2 12h20"/></svg>
+                </span>
+                <div>
+                  <p class="text-[11px] uppercase tracking-wide text-slate-500 dark:text-slate-400">Earnings this week</p>
+                  <p class="font-semibold">₹1,240</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="absolute -bottom-6 -right-6 z-10 hidden md:block">
+            <div class="floaty rounded-2xl border border-slate-200 dark:border-white/10 bg-white/70 dark:bg-white/5 p-3 shadow-glow-soft">
+              <div class="flex items-center gap-3 text-sm">
+                <div class="relative h-10 w-10">
+                  <svg class="h-10 w-10" viewBox="0 0 36 36">
+                    <circle cx="18" cy="18" r="16" class="fill-none stroke-slate-200 dark:stroke-white/10" stroke-width="4"/>
+                    <circle cx="18" cy="18" r="16" class="fill-none stroke-brand-500 progress-ring" stroke-width="4" stroke-dasharray="100.53" stroke-dashoffset="28"/>
+                  </svg>
+                  <span class="absolute inset-0 grid place-items-center text-[10px] font-bold">72%</span>
+                </div>
+                <div>
+                  <p class="text-[11px] uppercase tracking-wide text-slate-500 dark:text-slate-400">AI skill coach</p>
+                  <p class="font-semibold">Interview readiness</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Main preview card -->
+          <div class="relative overflow-hidden rounded-3xl border border-slate-200 dark:border-white/10 bg-white dark:bg-ink-900 shadow-glow-soft">
+            <div class="p-4 sm:p-5 border-b border-slate-200 dark:border-white/10 flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <span class="inline-flex h-2 w-2 rounded-full bg-red-500"></span>
+                <span class="inline-flex h-2 w-2 rounded-full bg-amber-400"></span>
+                <span class="inline-flex h-2 w-2 rounded-full bg-emerald-500"></span>
+                <span class="ml-2 text-xs text-slate-500 dark:text-slate-400">creator.learnloop.app/editor</span>
+              </div>
+              <div class="flex items-center gap-2 text-xs">
+                <span class="rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 px-2 py-0.5">Auto-saved</span>
+                <button class="rounded-xl border border-slate-200 dark:border-white/10 px-2 py-1 hover:bg-slate-50 dark:hover:bg-white/5">Preview</button>
+              </div>
+            </div>
+
+            <div class="p-5 sm:p-6">
+              <div class="flex items-center gap-3">
+                <img src="https://i.pravatar.cc/80?img=14" alt="" class="h-10 w-10 rounded-2xl object-cover ring-1 ring-slate-200 dark:ring-white/10"/>
+                <div>
+                  <p class="text-sm font-semibold">Publish your story</p>
+                  <p class="text-xs text-slate-500 dark:text-slate-400">Add title, cover, tags & visibility</p>
+                </div>
+                <button class="ml-auto rounded-2xl bg-slate-900 text-white dark:bg-white dark:text-slate-900 px-3 py-1.5 text-xs font-semibold">Publish</button>
+              </div>
+
+              <div class="mt-4 rounded-2xl border border-dashed border-slate-300 dark:border-white/15 p-4">
+                <input id="storyTitle" class="w-full bg-transparent text-lg font-semibold placeholder:text-slate-400 outline-none" placeholder="My journey from 42% to 92% in 6 months"/>
+                <div class="mt-3 flex flex-wrap gap-2 text-xs">
+                  <span class="rounded-full bg-slate-100 dark:bg-white/10 px-2 py-1">#study</span>
+                  <span class="rounded-full bg-slate-100 dark:bg-white/10 px-2 py-1">#motivation</span>
+                  <span class="rounded-full bg-slate-100 dark:bg-white/10 px-2 py-1">#class10</span>
+                  <button class="rounded-full border border-slate-300 dark:border-white/15 px-2 py-1">+ Add tag</button>
+                </div>
+
+                <div class="mt-4 grid grid-cols-3 gap-2">
+                  <div class="group relative overflow-hidden rounded-2xl border border-slate-200 dark:border-white/10">
+                    <img src="https://images.unsplash.com/photo-1513258496099-48168024aec0?q=80&w=1200&auto=format&fit=crop" class="h-28 w-full object-cover" alt="">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div>
+                    <p class="absolute bottom-1 left-2 text-[10px] text-white">Cover</p>
+                  </div>
+                  <div class="group relative overflow-hidden rounded-2xl border border-dashed border-slate-300 dark:border-white/15 grid place-items-center">
+                    <div class="text-center">
+                      <svg class="mx-auto h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5-5 5 5M12 15V3"/></svg>
+                      <p class="mt-1 text-[11px] text-slate-500 dark:text-slate-400">Upload image</p>
+                    </div>
+                  </div>
+                  <div class="group relative overflow-hidden rounded-2xl border border-dashed border-slate-300 dark:border-white/15 grid place-items-center">
+                    <div class="text-center">
+                      <svg class="mx-auto h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 01-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09a1.65 1.65 0 00-1-1.51 1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09a1.65 1.65 0 001.51-1 1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06a1.65 1.65 0 001.82.33 1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82 1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+                      <p class="mt-1 text-[11px] text-slate-500 dark:text-slate-400">AI enhance</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="mt-4">
+                  <div class="rounded-2xl border border-slate-200 dark:border-white/10">
+                    <div class="flex items-center gap-2 border-b border-slate-200 dark:border-white/10 p-2 text-xs text-slate-500 dark:text-slate-400">
+                      <button class="rounded-lg px-2 py-1 hover:bg-slate-100 dark:hover:bg-white/5">B</button>
+                      <button class="rounded-lg px-2 py-1 hover:bg-slate-100 dark:hover:bg-white/5">H2</button>
+                      <button class="rounded-lg px-2 py-1 hover:bg-slate-100 dark:hover:bg-white/5">List</button>
+                      <span class="mx-1 h-4 w-px bg-slate-200 dark:bg-white/10"></span>
+                      <button class="rounded-lg px-2 py-1 hover:bg-slate-100 dark:hover:bg-white/5">Image</button>
+                      <button class="rounded-lg px-2 py-1 hover:bg-slate-100 dark:hover:bg-white/5">Quote</button>
+                      <span class="ml-auto">Est. read 4 min</span>
+                    </div>
+                    <div class="p-3 text-sm text-slate-700 dark:text-slate-200 min-h-[88px]">
+                      <p>Share the exact steps that worked: routine, resources, mindset shifts, mistakes and how you overcame them. Add before/after snapshots, timetables and quick checklists…</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="mt-4 flex items-center justify-between text-xs">
+                  <div class="flex items-center gap-2">
+                    <span class="inline-flex items-center gap-1 rounded-full bg-brand-500/10 px-2 py-1 text-brand-700 dark:text-brand-300">
+                      <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                      Earns points & ₹
+                    </span>
+                    <span class="rounded-full border border-slate-200 dark:border-white/10 px-2 py-1">Public</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <button class="rounded-2xl border border-slate-200 dark:border-white/10 px-3 py-1.5 hover:bg-slate-50 dark:hover:bg-white/5">Save draft</button>
+                    <button id="publishBtn" class="rounded-2xl bg-gradient-to-r from-brand-600 to-neon-500 px-3 py-1.5 font-semibold text-white">Publish</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="border-t border-slate-200 dark:border-white/10 bg-slate-50/60 dark:bg-white/[0.03] p-3">
+              <div class="flex items-center gap-2 text-[11px] text-slate-500 dark:text-slate-400">
+                <span class="inline-flex h-5 w-5 items-center justify-center rounded-lg bg-white dark:bg-white/10">
+                  <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                </span>
+                AI suggests: add a 7-day action plan at the end to boost saves & points.
+                <button class="ml-auto rounded-lg bg-white dark:bg-white/10 px-2 py-1 text-slate-700 dark:text-slate-200">Apply</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Partners / Trust -->
+    <div class="mt-10 rounded-3xl border border-slate-200 dark:border-white/10 bg-white/60 dark:bg-white/5 p-4">
+      <div class="flex flex-wrap items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400">
+        <p class="font-semibold uppercase tracking-wide">As featured in</p>
+        <div class="flex flex-wrap items-center gap-6 opacity-80">
+          <div class="flex items-center gap-2">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1010 10A10 10 0 0012 2zm3.5 14.5l-6-3 6-3z"/></svg>
+            EdTimes
+          </div>
+          <div class="flex items-center gap-2">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h16v16H4zM7 7h10v3H7zM7 12h6v5H7z"/></svg>
+            SkillUp Weekly
+          </div>
+          <div class="flex items-center gap-2">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l4 7h8l-6.5 4.7L19 21l-7-4.5L5 21l1.5-7.3L0 9h8z"/></svg>
+            StudyRadar
+          </div>
+          <div class="flex items-center gap-2">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/><path d="M8 12h8M12 8v8" fill="none" stroke="#fff" stroke-width="2"/></svg>
+            CampusPulse
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Featured Stories -->
+<section id="stories" class="py-14 lg:py-20">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-brand-600 dark:text-brand-400">Student Stories</p>
+        <h2 class="mt-1 font-display text-3xl sm:text-4xl font-extrabold tracking-tight">Real journeys. Real impact.</h2>
+        <p class="mt-2 max-w-2xl text-slate-600 dark:text-slate-300">Read how students turned struggles into comebacks, built micro-businesses, and created study systems that scaled.</p>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <div class="hidden sm:flex rounded-2xl border border-slate-200 dark:border-white/10 bg-white/60 dark:bg-white/5 p-1">
+          <button data-filter="all" class="filter-btn rounded-xl px-3 py-1.5 text-sm font-semibold bg-slate-900 text-white dark:bg-white dark:text-slate-900">All</button>
+          <button data-filter="comeback" class="filter-btn rounded-xl px-3 py-1.5 text-sm">Comebacks</button>
+          <button data-filter="business" class="filter-btn rounded-xl px-3 py-1.5 text-sm">Business</button>
+          <button data-filter="boards" class="filter-btn rounded-xl px-3 py-1.5 text-sm">Boards</button>
+        </div>
+        <button id="openSubmitStory" class="hidden sm:inline-flex items-center gap-2 rounded-2xl bg-gradient-to-r from-brand-600 to-neon-500 px-4 py-2 text-sm font-semibold text-white shadow-glow">
+          Submit Your Story
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Story Cards -->
+    <div id="storyGrid" class="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      <!-- Card 1 -->
+      <article data-cat="comeback boards" class="story-card group relative overflow-hidden rounded-3xl border border-slate-200 dark:border-white/10 bg-white dark:bg-ink-900 card-hover">
+        <div class="relative h-44 w-full overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?q=80&w=1400&auto=format&fit=crop" alt="" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/15 to-transparent"></div>
+          <div class="absolute left-3 top-3 flex items-center gap-2">
+            <span class="rounded-full bg-white/90 text-slate-900 px-2.5 py-1 text-[11px] font-semibold">Trending</span>
+            <span class="rounded-full bg-black/50 px-2 py-1 text-[11px] text-white">Class 10</span>
+          </div>
+          <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <img src="https://i.pravatar.cc/40?img=22" class="h-7 w-7 rounded-full ring-2 ring-white/80" alt="">
+              <div class="text-white">
+                <p class="text-xs font-semibold leading-none">Aanya S.</p>
+                <p class="text-[10px] opacity-80">Delhi · 18</p>
+              </div>
+            </div>
+            <div class="story-cta flex items-center gap-1 rounded-full bg-white/90 px-2 py-1 text-[11px] font-semibold text-slate-900">
+              Read
+              <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 12h14"/><path d="M13 5l7 7-7 7"/></svg>
+            </div>
+          </div>
+        </div>
+        <div class="p-4">
+          <div class="flex flex-wrap gap-2 text-[11px]">
+            <span class="rounded-full bg-slate-100 dark:bg-white/10 px-2 py-1">#comeback</span>
+            <span class="rounded-full bg-slate-100 dark:bg-white/10 px-2 py-1">#timetable</span>
+            <span class="rounded-full bg-slate-100 dark:bg-white/10 px-2 py-1">#science</span>
+          </div>
+          <h3 class="mt-2 font-display text-lg font-bold leading-snug">From 42% to 92%: my 6-month comeback plan</h3>
+          <p class="mt-1 line-clamp-2 text-sm text-slate-600 dark:text-slate-300">I rebuilt my basics, created a mistake journal, and used active recall. Here’s the exact weekly routine…</p>
+          <div class="mt-3 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+            <div class="flex items-center gap-4">
+              <span class="inline-flex items-center gap-1"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg> 14.2k</span>
+              <span class="inline-flex items-center gap-1"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 15a4 4 0 01-4 4H7l-4 4V7a4 4 0 014-4h10a4 4 0 014 4z"/></svg> 1.3k</span>
+            </div>
+            <div class="flex items-center gap-1">
+              <span class="inline-flex h-5 items-center rounded-full bg-emerald-500/15 px-2 text-emerald-700 dark:text-emerald-300">+₹340 earned</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 2 -->
+      <article data-cat="business" class="story-card group relative overflow-hidden rounded-3xl border border-slate-200 dark:border-white/10 bg-white dark:bg-ink-900 card-hover">
+        <div class="relative h-44 w-full overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1553877522-43269d4ea984?q=80&w=1400&auto=format&fit=crop" alt="" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/15 to-transparent"></div>
+          <div class="absolute left-3 top-3">
+            <span class="rounded-full bg-white/90 text-slate-900 px-2.5 py-1 text-[11px] font-semibold">Editor’s Pick</span>
+          </div>
+          <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <img src="https://i.pravatar.cc/40?img=8" class="h-7 w-7 rounded-full ring-2 ring-white/80" alt="">
+              <div class="text-white">
+                <p class="text-xs font-semibold leading-none">Rohan M.</p>
+                <p class="text-[10px] opacity-80">Bengaluru · 19</p>
+              </div>
+            </div>
+            <div class="story-cta flex items-center gap-1 rounded-full bg-white/90 px-2 py-1 text-[11px] font-semibold text-slate-900">
+              Read
+              <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 12h14"/><path d="M13 5l7 7-7 7"/></svg>
+            </div>
+          </div>
+        </div>
+        <div class="p-4">
+          <div class="flex flex-wrap gap-2 text-[11px]">
+            <span class="rounded-full bg-slate-100 dark:bg-white/10 px-2 py-1">#micro-saas</span>
+            <span class="rounded-full bg-slate-100 dark:bg-white/10 px-2 py-1">#automation</span>
+            <span class="rounded-full bg-slate-100 dark:bg-white/10 px-2 py-1">#notion</span>
+          </div>
+          <h3 class="mt-2 font-display text-lg font-bold leading-snug">I built a ₹0→₹28k/MRR micro-SaaS for tuitions</h3>
+          <p class="mt-1 line-clamp-2 text-sm text-slate-600 dark:text-slate-300">From landing page to Stripe, I automated invoices, leads and attendance with no-code + a tiny API. Breakdown…</p>
+          <div class="mt-3 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+            <div class="flex items-center gap-4">
+              <span class="inline-flex items-center gap-1"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg> 21.7k</span>
+              <span class="inline-flex items-center gap-1"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 15a4 4 0 01-4 4H7l-4 4V7a4 4 0 014-4h10a4 4 0 014 4z"/></svg> 2.1k</span>
+            </div>
+            <div class="flex items-center gap-1">
+              <span class="inline-flex h-5 items-center rounded-full bg-emerald-500/15 px-2 text-emerald-700 dark:text-emerald-300">+₹1,120 earned</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 3 -->
+      <article data-cat="comeback" class="story-card group relative overflow-hidden rounded-3xl border border-slate-200 dark:border-white/10 bg-white dark:bg-ink-900 card-hover">
+        <div class="relative h-44 w-full overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?q=80&w=1400&auto=format&fit=crop" alt="" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/15 to-transparent"></div>
+          <div class="absolute left-3 top-3">
+            <span class="rounded-full bg-white/90 text-slate-900 px-2.5 py-1 text-[11px] font-semibold">Most Shared</span>
+          </div>
+          <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <img src="https://i.pravatar.cc/40?img=31" class="h-7 w-7 rounded-full ring-2 ring-white/80" alt="">
+              <div class="text-white">
+                <p class="text-xs font-semibold leading-none">Ishita K.</p>
+                <p class="text-[10px] opacity-80">Pune · 17</p>
+              </div>
+            </div>
+            <div class="story-cta flex items-center gap-1 rounded-full bg-white/90 px-2 py-1 text-[11px] font-semibold text-slate-900">
+              Read
+              <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 12h14"/><path d="M13 5l7 7-7 7"/></svg>
+            </div>
+          </div>
+        </div>
+        <div class="p-4">
+          <div class="flex flex-wrap gap-2 text-[11px]">
+            <span class="rounded-full bg-slate-100 dark:bg-white/10 px-2 py-1">#habits</span>
+            <span class="rounded-full bg-slate-100 dark:bg-white/10 px-2 py-1">#mindset</span>
+            <span class="rounded-full bg-slate-100 dark:bg-white/10 px-2 py-1">#focus</span>
+          </div>
+          <h3 class="mt-2 font-display text-lg font-bold leading-snug">How I beat phone addiction and reclaimed 3 hrs/day</h3>
+          <p class="mt-1 line-clamp-2 text-sm text-slate-600 dark:text-slate-300">App blockers, 20-minute sprints, and a simple “done list” to close the day with wins. Template inside…</p>
+          <div class="mt-3 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+            <div class="flex items-center gap-4">
+              <span class="inline-flex items-center gap-1"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg> 9.8k</span>
+              <span class="inline-flex items-center gap-1"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 15a4 4 0 01-4 4H7l-4 4V7a4 4 0 014-4h10a4 4 0 014 4z"/></svg> 840</span>
+            </div>
+            <div class="flex items-center gap-1">
+              <span class="inline-flex h-5 items-center rounded-full bg-emerald-500/15 px-2 text-emerald-700 dark:text-emerald-300">+₹180 earned</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 4 -->
+      <article data-cat="business boards" class="story-card group relative overflow-hidden rounded-3xl border border-slate-200 dark:border-white/10 bg-white dark:bg-ink-900 card-hover">
+        <div class="relative h-44 w-full overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?q=80&w=1400&auto=format&fit=crop" alt="" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/15 to-transparent"></div>
+          <div class="absolute left-3 top-3">
+            <span class="rounded-full bg-white/90 text-slate-900 px-2.5 py-1 text-[11px] font-semibold">New</span>
+          </div>
+          <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <img src="https://i.pravatar.cc/40?img=19" class="h-7 w-7 rounded-full ring-2 ring-white/80" alt="">
+              <div class="text-white">
+                <p class="text-xs font-semibold leading-none">Arjun V.</p>
+                <p class="text-[10px] opacity-80">Hyderabad · 18</p>
+              </div>
+            </div>
+            <div class="story-cta flex items-center gap-1 rounded-full bg-white/90 px-2 py-1 text-[11px] font-semibold text-slate-900">
+              Read
+              <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 12h14"/><path d="M13 5l7 7-7 7"/></svg>
+            </div>
+          </div>
+        </div>
+        <div class="p-4">
+          <div class="flex flex-wrap gap-2 text-[11px]">
+            <span class="rounded-full bg-slate-100 dark:bg-white/10 px-2 py-1">#freelance</span>
+            <span class="rounded-full bg-slate-100 dark:bg-white/10 px-2 py-1">#portfolio</span>
+            <span class="rounded-full bg-slate-100 dark:bg-white/10 px-2 py-1">#cold-email</span>
+          </div>
+          <h3 class="mt-2 font-display text-lg font-bold leading-snug">My first ₹15k from freelancing (exact outreach)</h3>
+          <p class="mt-1 line-clamp-2 text-sm text-slate-600 dark:text-slate-300">Three simple projects, a one-page portfolio, and a 3-line cold email template that booked 11 calls…</p>
+          <div class="mt-3 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+            <div class="flex items-center gap-4">
+              <span class="inline-flex items-center gap-1"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg> 6.3k</span>
+              <span class="inline-flex items-center gap-1"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 15a4 4 0 01-4 4H7l-4 4V7a4 4 0 014-4h10a4 4 0 014 4z"/></svg> 420</span>
+            </div>
+            <div class="flex items-center gap-1">
+              <span class="inline-flex h-5 items-center rounded-full bg-emerald-500/15 px-2 text-emerald-700 dark:text-emerald-300">+₹260 earned</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 5 -->
+      <article data-cat="boards" class="story-card group relative overflow-hidden rounded-3xl border border-slate-200 dark:border-white/10 bg-white dark:bg-ink-900 card-hover">
+        <div class="relative h-44 w-full overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=1400&auto=format&fit=crop" alt="" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/15 to-transparent"></div>
+          <div class="absolute left-3 top-3">
+            <span class="rounded-full bg-white/90 text-slate-900 px-2.5 py-1 text-[11px] font-semibold">Rising</span>
+          </div>
+          <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <img src="https://i.pravatar.cc/40?img=27" class="h-7 w-7 rounded-full ring-2 ring-white/80" alt="">
+              <div class="text-white">
+                <p class="text-xs font-semibold leading-none">Meera P.</p>
+                <p class="text-[10px] opacity-80">Jaipur · 17</p>
+              </div>
+            </div>
+            <div class="story-cta flex items-center gap-1 rounded-full bg-white/90 px-2 py-1 text-[11px] font-semibold text-slate-900">
+              Read
+              <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 12h14"/><path d="M13 5l7 7-7 7"/></svg>
+            </div>
+          </div>
+        </div>
+        <div class="p-4">
+          <div class="flex flex-wrap gap-2 text-[11px]">
+            <span class="rounded-full bg-slate-100 dark:bg-white/10 px-2 py-1">#physics</span>
+            <span class="rounded-full bg-slate-100 dark:bg-white/10 px-2 py-1">#derivatives</span>
+            <span class="rounded-full bg-slate-100 dark:bg-white/10 px-2 py-1">#pyqs</span>
+          </div>
+          <h3 class="mt-2 font-display text-lg font-bold leading-snug">Physics last-30-days: only these 72 problems</h3>
+          <p class="mt-1 line-clamp-2 text-sm text-slate-600 dark:text-slate-300">I filtered PYQs by recurrence, built a formula map, and drilled error clusters. The exact list + tracker…</p>
+          <div class="mt-3 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+            <div class="flex items-center gap-4">
+              <span class="inline-flex items-center gap-1"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg> 8.6k</span>
+              <span class="inline-flex items-center gap-1"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 15a4 4 0 01-4 4H7l-4 4V7a4 4 0 014-4h10a4 4 0 014 4z"/></svg> 710</span>
+            </div>
+            <div class="flex items-center gap-1">
+              <span class="inline-flex h-5 items-center rounded-full bg-emerald-500/15 px-2 text-emerald-700 dark:text-emerald-300">+₹220 earned</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 6 -->
+      <article data-cat="business" class="story-card group relative overflow-hidden rounded-3xl border border-slate-200 dark:border-white/10 bg-white dark:bg-ink-900 card-hover">
+        <div class="relative h-44 w-full overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?q=80&w=1400&auto=format&fit=crop" alt="" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/15 to-transparent"></div>
+          <div class="absolute left-3 top-3">
+            <span class="rounded-full bg-white/90 text-slate-900 px-2.5 py-1 text-[11px] font-semibold">Sponsored</span>
+          </div>
+          <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <img src="https://i.pravatar.cc/40?img=9" class="h-7 w-7 rounded-full ring-2 ring-white/80" alt="">
+              <div class="text-white">
+                <p class="text-xs font-semibold leading-none">Dev S.</p>
+                <p class="text-[10px] opacity-80">Mumbai · 20</p>
+              </div>
+            </div>
+            <div class="story-cta flex items-center gap-1 rounded-full bg-white/90 px-2 py-1 text-[11px] font-semibold text-slate-900">
+              Read
+              <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 12h14"/><path d="M13 5l7 7-7 7"/></svg>
+            </div>
+          </div>
+        </div>
+        <div class="p-4">
+          <div class="flex flex-wrap gap-2 text-[11px]">
+            <span class="rounded-full bg-slate-100 dark:bg-white/10 px-2 py-1">#ai-tools</span>
+            <span class="rounded-full bg-slate-100 dark:bg-white/10 px-2 py-1">#automation</span>
+            <span class="rounded-full bg-slate-100 dark:bg-white/10 px-2 py-1">#scripts</span>
+          </div>
+          <h3 class="mt-2 font-display text-lg font-bold leading-snug">5 AI automations I sell to local businesses</h3>
+          <p class="mt-1 line-clamp-2 text-sm text-slate-600 dark:text-slate-300">Lead scraping, WhatsApp follow-ups, quote generation, review requests & simple dashboards…</p>
+          <div class="mt-3 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+            <div class="flex items-center gap-4">
+              <span class="inline-flex items-center gap-1"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg> 12.9k</span>
+              <span class="inline-flex items-center gap-1"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 15a4 4 0 01-4 4H7l-4 4V7a4 4 0 014-4h10a4 4 0 014 4z"/></svg> 1.1k</span>
+            </div>
+            <div class="flex items-center gap-1">
+              <span class="inline-flex h-5 items-center rounded-full bg-emerald-500/15 px-2 text-emerald-700 dark:text-emerald-300">+₹680 earned</span>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <!-- Leaderboard -->
+    <div class="mt-10 grid lg:grid-cols-3 gap-5">
+      <div class="lg:col-span-2 rounded-3xl border border-slate-200 dark:border-white/10 bg-white dark:bg-ink-900 p-5">
+        <div class="flex items-center justify-between">
+          <h3 class="font-display text-xl font-bold">Top Creators — This Week</h3>
+          <div class="flex items-center gap-2 text-xs">
+            <button class="rounded-xl border border-slate-200 dark:border-white/10 px-2 py-1">Week</button>
+            <button class="rounded-xl bg-slate-100 dark:bg-white/10 px-2 py-1">Month</button>
+          </div>
+        </div>
+
+        <div class="mt-4 overflow-hidden rounded-2xl border border-slate-200 dark:border-white/10">
+          <table class="w-full text-sm">
+            <thead class="bg-slate-50 dark:bg-white/5 text-xs uppercase tracking-wide text-slate-500 dark:text-slate-400">
+              <tr>
+                <th class="text-left px-4 py-2">#</th>
+                <th class="text-left px-4 py-2">Creator</th>
+                <th class="text-left px-4 py-2">Stories</th>
+                <th class="text-left px-4 py-2">Views</th>
+                <th class="text-right px-4 py-2">Earnings</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 dark:divide-white/5">
+              <tr class="hover:bg-slate-50 dark:hover:bg-white/5">
+                <td class="px-4 py-3"><span class="inline-flex h-6 w-6 items-center justify-center rounded-lg bg-gradient-to-br from-amber-400 to-yellow-300 text-[11px] font-bold text-amber-900">1</span></td>
+                <td class="px-4 py-3">
+                  <div class="flex items-center gap-2">
+                    <img src="https://i.pravatar.cc/40?img=14" class="h-7 w-7 rounded-full" alt="">
+                    <div>
+                      <p class="font-semibold">Aanya S.</p>
+                      <p class="text-[11px] text-slate-500 dark:text-slate-400">@aanya_learns</p>
+                    </div>
+                  </div>
+                </td>
+                <td class="px-4 py-3">7</td>
+                <td class="px-4 py-3">42.1k</td>
+                <td class="px-4 py-3 text-right font-semibold">₹3,420</td>
+              </tr>
+              <tr class="hover:bg-slate-50 dark:hover:bg-white/5">
+                <td class="px-4 py-3"><span class="inline-flex h-6 w-6 items-center justify-center rounded-lg bg-slate-200 dark:bg-white/10 text-[11px] font-bold">2</span></td>
+                <td class="px-4 py-3">
+                  <div class="flex items-center gap-2">
+                    <img src="https://i.pravatar.cc/40?img=8" class="h-7 w-7 rounded-full" alt="">
+                    <div>
+                      <p class="font-semibold">Rohan M.</p>
+                      <p class="text-[11px] text-slate-500 dark:text-slate-400">@buildinpublic</p>
+                    </div>
+                  </div>
+                </td>
+                <td class="px-4 py-3">5</td>
+                <td class="px-4 py-3">36.8k</td>
+                <td class="px-4 py-3 text-right font-semibold">₹2,960</td>
+              </tr>
+              <tr class="hover:bg-slate-50 dark:hover:bg-white/5">
+                <td class="px-4 py-3"><span class="inline-flex h-6 w-6 items-center justify-center rounded-lg bg-slate-200 dark:bg-white/10 text-[11px] font-bold">3</span></td>
+                <td class="px-4 py-3">
+                  <div class="flex items-center gap-2">
+                    <img src="https://i.pravatar.cc/40?img=31" class="h-7 w-7 rounded-full" alt="">
+                    <div>
+                      <p class="font-semibold">Ishita K.</p>
+                      <p class="text-[11px] text-slate-500 dark:text-slate-400">@ishita_focus</p>
+                    </div>
+                  </div>
+                </td>
+                <td class="px-4 py-3">4</td>
+                <td class="px-4 py-3">28.4k</td>
+                <td class="px-4 py-3 text-right font-semibold">₹2,140</td>
+              </tr>
+              <tr class="hover:bg-slate-50 dark:hover:bg-white/5">
+                <td class="px-4 py-3">4</td>
+                <td class="px-4 py-3">
+                  <div class="flex items-center gap-2">
+                    <img src="https://i.pravatar.cc/40?img=19" class="h-7 w-7 rounded-full" alt="">
+                    <div>
+                      <p class="font-semibold">Arjun V.</p>
+                      <p class="text-[11px] text-slate-500 dark:text-slate-400">@arjun_ships</p>
+                    </div>
+                  </div>
+                </td>
+                <td class="px-4 py-3">6</td>
+                <td class="px-4 py-3">22.9k</td>
+                <td class="px-4 py-3 text-right font-semibold">₹1,720</td>
+              </tr>
+              <tr class="hover:bg-slate-50 dark:hover:bg-white/5">
+                <td class="px-4 py-3">5</td>
+                <td class="px-4 py-3">
+                  <div class="flex items-center gap-2">
+                    <img src="https://i.pravatar.cc/40?img=9" class="h-7 w-7 rounded-full" alt="">
+                    <div>
+                      <p class="font-semibold">Dev S.</p>
+                      <p class="text-[11px] text-slate-500 dark:text-slate-400">@dev_automates</p>
+                    </div>
+                  </div>
+                </td>
+                <td class="px-4 py-3">3</td>
+                <td class="px-4 py-3">18.6k</td>
+                <td class="px-4 py-3 text-right font-semibold">₹1,280</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="mt-4 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400">
+          <p>Leaderboard updates every Sunday 12:00 IST.</p>
+          <button class="rounded-2xl bg-slate-900 text-white dark:bg-white dark:text-slate-900 px-3 py-1.5">View full rankings</button>
+        </div>
+      </div>
+
+      <!-- Earnings Explain -->
+      <div class="rounded-3xl border border-slate-200 dark:border-white/10 bg-gradient-to-b from-white to-slate-50 dark:from-ink-900 dark:to-ink-900 p-5">
+        <div class="flex items-center gap-2">
+          <div class="inline-flex h-9 w-9 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-500 to-neon-500 text-white">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 1v22M1 12h22"/></svg>
+          </div>
+          <h3 class="font-display text-lg font-bold">How earnings work</h3>
+        </div>
+
+        <ul class="mt-4 space-y-3 text-sm">
+          <li class="flex gap-3">
+            <span class="mt-0.5 inline-flex h-6 w-6 items-center justify-center rounded-lg bg-slate-900 text-white dark:bg-white dark:text-slate-900 text-[11px] font-bold">1</span>
+            <p><span class="font-semibold">Publish quality content</span> — get points for views, saves, comments. Complete your profile for a 1.2× boost.</p>
+          </li>
+          <li class="flex gap-3">
+            <span class="mt-0.5 inline-flex h-6 w-6 items-center justify-center rounded-lg bg-slate-900 text-white dark:bg-white dark:text-slate-900 text-[11px] font-bold">2</span>
+            <p><span class="font-semibold">Referrals</span> — when a friend signs up with your code and publishes, you earn ₹120 per success.</p>
+          </li>
+          <li class="flex gap-3">
+            <span class="mt-0.5 inline-flex h-6 w-6 items-center justify-center rounded-lg bg-slate-900 text-white dark:bg-white dark:text-slate-900 text-[11px] font-bold">3</span>
+            <p><span class="font-semibold">Conversions</span> — points convert weekly (₹1 ≈ 12 pts). Premium shares give bonus multipliers.</p>
+          </li>
+          <li class="flex gap-3">
+            <span class="mt-0.5 inline-flex h-6 w-6 items-center justify-center rounded-lg bg-slate-900 text-white dark:bg-white dark:text-slate-900 text-[11px] font-bold">4</span>
+            <p><span class="font-semibold">Payouts</span> — UPI, Paytm, bank transfer. Minimum ₹250. No hidden fees.</p>
+          </li>
+        </ul>
+
+        <div class="mt-5 rounded-2xl border border-dashed border-slate-300 dark:border-white/15 p-3 text-xs">
+          <div class="flex items-center justify-between">
+            <p class="text-slate-600 dark:text-slate-300">Estimated for your next story</p>
+            <button id="simulateEarn" class="rounded-xl bg-slate-900 text-white dark:bg-white dark:text-slate-900 px-2 py-1">Simulate</button>
+          </div>
+          <div class="mt-2 grid grid-cols-3 gap-2">
+            <div class="rounded-xl bg-white dark:bg-white/5 p-2 text-center">
+              <p class="text-[10px] uppercase tracking-wide text-slate-500 dark:text-slate-400">Views</p>
+              <p id="simViews" class="font-semibold">8.2k</p>
+            </div>
+            <div class="rounded-xl bg-white dark:bg-white/5 p-2 text-center">
+              <p class="text-[10px] uppercase tracking-wide text-slate-500 dark:text-slate-400">Points</p>
+              <p id="simPoints" class="font-semibold">1,180</p>
+            </div>
+            <div class="rounded-xl bg-white dark:bg-white/5 p-2 text-center">
+              <p class="text-[10px] uppercase tracking-wide text-slate-500 dark:text-slate-400">₹</p>
+              <p id="simMoney" class="font-semibold">₹98</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Business & Skills -->
+<section id="business" class="py-14 lg:py-20 bg-slate-50 dark:bg-ink-900/40">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-brand-600 dark:text-brand-400">Business & Skills Hub</p>
+        <h2 class="mt-1 font-display text-3xl sm:text-4xl font-extrabold tracking-tight">Beginner → Advanced. Actionable.</h2>
+        <p class="mt-2 max-w-2xl text-slate-600 dark:text-slate-300">Bite-sized modules, templates, and real playbooks you can execute this week.</p>
+      </div>
+      <div class="flex items-center gap-2 text-xs">
+        <button class="rounded-2xl border border-slate-200 dark:border-white/10 bg-white/70 dark:bg-white/5 px-3 py-2">My roadmap</button>
+        <button class="rounded-2xl bg-gradient-to-r from-brand-600 to-neon-500 px-3 py-2 font-semibold text-white">Browse all</button>
+      </div>
+    </div>
+
+    <!-- Category chips -->
+    <div class="mt-6 flex flex-wrap gap-2">
+      <button class="category-chip rounded-full bg-slate-900 text-white dark:bg-white dark:text-slate-900 px-3 py-1.5 text-xs font-semibold">All</button>
+      <button class="category-chip rounded-full border border-slate-200 dark:border-white/10 px-3 py-1.5 text-xs">Freelancing</button>
+      <button class="category-chip rounded-full border border-slate-200 dark:border-white/10 px-3 py-1.5 text-xs">AI & Automation</button>
+      <button class="category-chip rounded-full border border-slate-200 dark:border-white/10 px-3 py-1.5 text-xs">No-code</button>
+      <button class="category-chip rounded-full border border-slate-200 dark:border-white/10 px-3 py-1.5 text-xs">Coding</button>
+      <button class="category-chip rounded-full border border-slate-200 dark:border-white/10 px-3 py-1.5 text-xs">Content</button>
+      <button class="category-chip rounded-full border border-slate-200 dark:border-white/10 px-3 py-1.5 text-xs">Design</button>
+      <button class="category-chip rounded-full border border-slate-200 dark:border-white/10 px-3 py-1.5 text-xs">Sales</button>
+    </div>
+
+    <!-- Modules -->
+    <div class="mt-6 grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      <!-- Module Card -->
+      <div class="group relative overflow-hidden rounded-3xl border border-slate-200 dark:border-white/10 bg-white dark:bg-ink-900 card-hover">
+        <div class="p-5">
+          <div class="flex items-center justify-between">
+            <span class="inline-flex items-center gap-1 rounded-full bg-brand-500/10 px-2 py-1 text-[11px] font-semibold text-brand-700 dark:text-brand-300">
+              <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+              Beginner
+            </span>
+            <span class="text-[11px] text-slate-500 dark:text-slate-400">2–3 hrs</span>
+          </div>
+          <h3 class="mt-3 font-display text-lg font-bold">Start Freelancing in 7 Days</h3>
+          <p class="mt-1 text-sm text-slate-600 dark:text-slate-300">Pick niches, craft a 1-page portfolio, price confidently, send outreach & land your first paid gig.</p>
+
+          <div class="mt-3 flex flex-wrap gap-2 text-[11px]">
+            <span class="rounded-full bg-slate-100 dark:bg-white/10 px-2 py-1">Templates</span>
+            <span class="rounded-full bg-slate-100 dark:bg-white/10 px-2 py-1">Scripts</span>
+            <span class="rounded-full bg-slate-100 dark:bg-white/10 px-2 py-1">Checklist</span>
+          </div>
+
+          <div class="mt-4">
+            <div class="h-2 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-white/10">
+              <div class="h-full w-2/5 bg-gradient-to-r from-brand-500 to-neon-500"></div>
+            </div>
+            <div class="mt-1 flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
+              <span>Progress</span>
+              <span>40% complete</span>
+            </div>
+          </div>
+        </div>
+        <div class="border-t border-slate-200 dark:border-white/10 p-4 flex items-center justify-between">
+          <div class="flex -space-x-2">
+            <img src="https://i.pravatar.cc/28?img=12" class="h-7 w-7 rounded-full ring-2 ring-white dark:ring-ink-900" alt="">
+            <img src="https://i.pravatar.cc/28?img=24" class="h-7 w-7 rounded-full ring-2 ring-white dark:ring-ink-900" alt="">
+            <img src="https://i.pravatar.cc/28?img=7" class="h-7 w-7 rounded-full ring-2 ring-white dark:ring-ink-900" alt="">
+            <span class="grid h-7 w-7 place-items-center rounded-full bg-slate-900 text-[10px] text-white ring-2 ring-white dark:ring-ink-900">+2k</span>
+          </div>
+          <button class="rounded-2xl bg-slate-900 text-white dark:bg-white dark:text-slate-900 px-3 py-1.5 text-xs font-semibold">Open</button>
+        </div>
+      </div>
+
+      <!-- Module Card -->
+      <div class="group relative overflow-hidden rounded-3xl border border-slate-200 dark:border-white/10 bg-white dark:bg-ink-900 card-hover">
+        <div class="p-5">
+          <div class="flex items-center justify-between">
+            <span class="inline-flex items-center gap-1 rounded-full bg-emerald-500/10 px-2 py-1 text-[11px] font-semibold text-emerald-700 dark:text-emerald-300">
+              <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 6L9 17l-5-5"/></svg>
+              Intermediate
+            </span>
+            <span class="text-[11px] text-slate-500 dark:text-slate-400">4–6 hrs</span>
+          </div>
+          <h3 class="mt-3 font-display text-lg font-bold">AI Automations for Local Biz</h3>
+          <p class="mt-1 text-sm text-slate-600 dark:text-slate-300">Build lead forms, WhatsApp nudges, quote generators, review loops and simple dashboards.</p>
+          <div class="mt-3 flex flex-wrap gap-2 text-[11px]">
+            <span class="rounded-full bg-slate-100 dark:bg-white/10 px-2 py-1">Zapier/Make</span>
+            <span class="rounded-full bg-slate-100 dark:bg-white/10 px-2 py-1">Sheets</span>
+            <span class="rounded-full bg-slate-100 dark:bg-white/10 px-2 py-1">APIs</span>
+          </div>
+          <div class="mt-4">
+            <div class="h-2 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-white/10">
+              <div class="h-full w-1/5 bg-gradient-to-r from-brand-500 to-neon-500"></div>
+            </div>
+            <div class="mt-1 flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
+              <span>Progress</span>
+              <span>18% complete</span>
+            </div>
+          </div>
+        </div>
+        <div class="border-t border-slate-200 dark:border-white/10 p-4 flex items-center justify-between">
+          <div class="text-[11px] text-slate-500 dark:text-slate-400">Includes 6 scripts + prompts</div>
+          <button class="rounded-2xl bg-gradient-to-r from-brand-600 to-neon-500 px-3 py-1.5 text-xs font-semibold text-white">Start</button>
+        </div>
+      </div>
+
+      <!-- Module Card -->
+      <div class="group relative overflow-hidden rounded-3xl border border-slate-200 dark:border-white/10 bg-white dark:bg-ink-900 card-hover">
+        <div class="p-5">
+          <div class="flex items-center justify-between">
+            <span class="inline-flex items-center gap-1 rounded-full bg-purple-500/10 px-2 py-1 text-[11px] font-semibold text-purple-700 dark:text-purple-300">
+              <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              Advanced
+            </span>
+            <span class="text-[11px] text-slate-500 dark:text-slate-400">6–10 hrs</span>
+          </div>
+          <h3 class="mt-3 font-display text-lg font-bold">Landing Pages that Convert</h3>
+          <p class="mt-1 text-sm text-slate-600 dark:text-slate-300">Structure, copy formulas, visuals, pricing, and a fast A/B framework you can reuse anywhere.</p>
+          <div class="mt-3 flex flex-wrap gap-2 text-[11px]">
+            <span class="rounded-full bg-slate-100 dark:bg-white/10 px-2 py-1">Copy</span>
+            <span class="rounded-full bg-slate-100 dark:bg-white/10 px-2 py-1">Design</span>
+            <span class="rounded-full bg-slate-100 dark:bg-white/10 px-2 py-1">A/B</span>
+          </div>
+          <div class="mt-4">
+            <div class="h-2 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-white/10">
+              <div class="h-full w-0 bg-gradient-to-r from-brand-500 to-neon-500"></div>
+            </div>
+            <div class="mt-1 flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
+              <span>Progress</span>
+              <span>Not started</span>
+            </div>
+          </div>
+        </div>
+        <div class="border-t border-slate-200 dark:border-white/10 p-4 flex items-center justify-between">
+          <div class="text-[11px] text-slate-500 dark:text-slate-400">Bonus: 12 headline swipes</div>
+          <button class="rounded-2xl bg-slate-900 text-white dark:bg-white dark:text-slate-900 px-3 py-1.5 text-xs font-semibold">Start</button>
+        </div>
+      </div>
+
+      <!-- Module Card -->
+      <div class="group relative overflow-hidden rounded-3xl border border-slate-200 dark:border-white/10 bg-white dark:bg-ink-900 card-hover">
+        <div class="p-5">
+          <div class="flex items-center justify-between">
+            <span class="inline-flex items-center gap-1 rounded-full bg-brand-500/10 px-2 py-1 text-[11px] font-semibold text-brand-700 dark:text-brand-300">
+              <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+              Beginner
+            </span>
+            <span class="text-[11px] text-slate-500 dark:text-slate-400">3–4 hrs</span>
+          </div>
+          <h3 class="mt-3 font-display text-lg font-bold">Content Flywheel for Students</h3>
+          <p class="mt-1 text-sm text-slate-600 dark:text-slate-300">Turn notes into carousels, threads, and short videos. Batch, schedule, and repurpose weekly.</p>
+          <div class="mt-3 flex flex-wrap gap-2 text-[11px]">
+            <span class="rounded-full bg-slate-100 dark:bg-white/10 px-2 py-1">Canva</span>
+            <span class="rounded-full bg-slate-100 dark:bg-white/10 px-2 py-1">CapCut</span>
+            <span class="rounded-full bg-slate-100 dark:bg-white/10 px-2 py-1">Hooks</span>
+          </div>
+          <div class="mt-4">
+            <div class="h-2 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-white/10">
+              <div class="h-full w-3/5 bg-gradient-to-r from-brand-500 to-neon-500"></div>
+            </div>
+            <div class="mt-1 flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
+              <span>Progress</span>
+              <span>60% complete</span>
+            </div>
+          </div>
+        </div>
+        <div class="border-t border-slate-200 dark:border-white/10 p-4 flex items-center justify-between">
+          <div class="text-[11px] text-slate-500 dark:text-slate-400">Includes 30 hooks + CTA bank</div>
+          <button class="rounded-2xl bg-slate-900 text-white dark:bg-white dark:text-slate-900 px-3 py-1.5 text-xs font-semibold">Continue</button>
+        </div>
+      </div>
+
+      <!-- Module Card -->
+      <div class="group relative overflow-hidden rounded-3xl border border-slate-200 dark:border-white/10 bg-white dark:bg-ink-900 card-hover">
+        <div class="p-5">
+          <div class="flex items-center justify-between">
+            <span class="inline-flex items-center gap-1 rounded-full bg-emerald-500/10 px-2 py-1 text-[11px] font-semibold text-emerald-700 dark:text-emerald-300">
+              <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 6L9 17l-5-5"/></svg>
+              Intermediate
+            </span>
+            <span class="text-[11px] text-slate-500 dark:text-slate-400">5–7 hrs</span>
+          </div>
+          <h3 class="mt-3 font-display text-lg font-bold">Sales Calls & Objection Handling</h3>
+          <p class="mt-1 text-sm text-slate-600 dark:text-slate-300">10-minute discovery, proposal frameworks, and price anchors that reduce churn and ghosting.</p>
+          <div class="mt-3 flex flex-wrap gap-2 text-[11px]">
+            <span class="rounded-full bg-slate-100 dark:bg-white/10 px-2 py-1">Scripts</span>
+            <span class="rounded-full bg-slate-100 dark:bg-white/10 px-2 py-1">Roleplay</span>
+            <span class="rounded-full bg-slate-100 dark:bg-white/10 px-2 py-1">CRM</span>
+          </div>
+          <div class="mt-4">
+            <div class="h-2 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-white/10">
+              <div class="h-full w-0 bg-gradient-to-r from-brand-500 to-neon-500"></div>
+            </div>
+            <div class="mt-1 flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
+              <span>Progress</span>
+              <span>Not started</span>
+            </div>
+          </div>
+        </div>
+        <div class="border-t border-slate-200 dark:border-white/10 p-4 flex items-center justify-between">
+          <div class="text-[11px] text-slate-500 dark:text-slate-400">Mock calls + feedback</div>
+          <button class="rounded-2xl bg-gradient-to-r from-brand-600 to-neon-500 px-3 py-1.5 text-xs font-semibold text-white">Start</button>
+        </div>
+      </div>
+
+      <!-- Module Card -->
+      <div class="group relative overflow-hidden rounded-3xl border border-slate-200 dark:border-white/10 bg-white dark:bg-ink-900 card-hover">
+        <div class="p-5">
+          <div class="flex items-center justify-between">
+            <span class="inline-flex items-center gap-1 rounded-full bg-purple-500/10 px-2 py-1 text-[11px] font-semibold text-purple-700 dark:text-purple-300">
+              <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              Advanced
+            </span>
+            <span class="text-[11px] text-slate-500 dark:text-slate-400">6–9 hrs</span>
+          </div>
+          <h3 class="mt-3 font-display text-lg font-bold">Build & Ship Micro-SaaS</h3>
+          <p class="mt-1 text-sm text-slate-600 dark:text-slate-300">Idea validation, pricing, payments, onboarding, analytics and simple retention loops.</p>
+          <div class="mt-3 flex flex-wrap gap-2 text-[11px]">
+            <span class="rounded-full bg-slate-100 dark:bg-white/10 px-2 py-1">Validation</span>
+            <span class="rounded-full bg-slate-100 dark:bg-white/10 px-2 py-1">Stripe</span>
+            <span class="rounded-full bg-slate-100 dark:bg-white/10 px-2 py-1">Analytics</span>
+          </div>
+          <div class="mt-4">
+            <div class="h-2 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-white/10">
+              <div class="h-full w-0 bg-gradient-to-r from-brand-500 to-neon-500"></div>
+            </div>
+            <div class="mt-1 flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
+              <span>Progress</span>
+              <span>Not started</span>
+            </div>
+          </div>
+        </div>
+        <div class="border-t border-slate-200 dark:border-white/10 p-4 flex items-center justify-between">
+          <div class="text-[11px] text-slate-500 dark:text-slate-400">Starter repos + checklists</div>
+          <button class="rounded-2xl bg-slate-900 text-white dark:bg-white dark:text-slate-900 px-3 py-1.5 text-xs font-semibold">Start</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Trending Ideas Strip -->
+    <div class="mt-10 rounded-3xl border border-slate-200 dark:border-white/10 bg-white dark:bg-ink-900 p-5">
+      <div class="flex items-center justify-between">
+        <h3 class="font-display text-xl font-bold">Trending Business Ideas</h3>
+        <div class="flex items-center gap-2 text-xs">
+          <button id="ideasPrev" class="rounded-xl border border-slate-200 dark:border-white/10 p-2 hover:bg-slate-50 dark:hover:bg-white/5">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M15 19l-7-7 7-7"/></svg>
+          </button>
+          <button id="ideasNext" class="rounded-xl border border-slate-200 dark:border-white/10 p-2 hover:bg-slate-50 dark:hover:bg-white/5">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="ideasTrack" class="mt-4 flex gap-4 overflow-x-auto hide-scrollbar scroll-smooth">
+        <!-- Idea cards (will scroll) -->
+        <div class="min-w-[300px] flex-1 rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-white/5 p-4">
+          <div class="flex items-center justify-between text-[11px]">
+            <span class="rounded-full bg-emerald-500/10 px-2 py-1 text-emerald-700 dark:text-emerald-300">Low capital</span>
+            <span class="text-slate-500 dark:text-slate-400">Est. 2–4 weeks</span>
+          </div>
+          <h4 class="mt-2 font-semibold">Exam-ready Notion OS</h4>
+          <p class="mt-1 text-xs text-slate-600 dark:text-slate-300">Templates, spaced-repetition tracker, PYQ bank, and weekly review automations.</p>
+          <div class="mt-3 flex items-center justify-between text-[11px]">
+            <span class="rounded-full border border-slate-200 dark:border-white/10 px-2 py-1">₹299–₹799</span>
+            <button class="rounded-xl bg-slate-900 text-white dark:bg-white dark:text-slate-900 px-2 py-1">Grab kit</button>
+          </div>
+        </div>
+
+        <div class="min-w-[300px] flex-1 rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-white/5 p-4">
+          <div class="flex items-center justify-between text-[11px]">
+            <span class="rounded-full bg-brand-500/10 px-2 py-1 text-brand-700 dark:text-brand-300">Service</span>
+            <span class="text-slate-500 dark:text-slate-400">Est. 1–2 weeks</span>
+          </div>
+          <h4 class="mt-2 font-semibold">Resume & LinkedIn Makeover</h4>
+          <p class="mt-1 text-xs text-slate-600 dark:text-slate-300">ATS-friendly resumes, LinkedIn banner, posts bank, and outreach scripts for interns.</p>
+          <div class="mt-3 flex items-center justify-between text-[11px]">
+            <span class="rounded-full border border-slate-200 dark:border-white/10 px-2 py-1">₹999–₹2499</span>
+            <button class="rounded-xl bg-slate-900 text-white dark:bg-white dark:text-slate-900 px-2 py-1">View offers</button>
+          </div>
+        </div>
+
+        <div class="min-w-[300px] flex-1 rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-white/5 p-4">
+          <div class="flex items-center justify-between text-[11px]">
+            <span class="rounded-full bg-purple-500/10 px-2 py-1 text-purple-700 dark:text-purple-300">Productized</span>
+            <span class="text-slate-500 dark:text-slate-400">Est. 3–6 weeks</span>
+          </div>
+          <h4 class="mt-2 font-semibold">Micro-SaaS: Homework Tracker</h4>
+          <p class="mt-1 text-xs text-slate-600 dark:text-slate-300">Students upload sheets, get reminders, and parents receive weekly progress summaries.</p>
+          <div class="mt-3 flex items-center justify-between text-[11px]">
+            <span class="rounded-full border border-slate-200 dark:border-white/10 px-2 py-1">₹79/mo</span>
+            <button class="rounded-xl bg-gradient-to-r from-brand-600 to-neon-500 px-2 py-1 text-white">Starter kit</button>
+          </div>
+        </div>
+
+        <div class="min-w-[300px] flex-1 rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-white/5 p-4">
+          <div class="flex items-center justify-between text-[11px]">
+            <span class="rounded-full bg-emerald-500/10 px-2 py-1 text-emerald-700 dark:text-emerald-300">Local</span>
+            <span class="text-slate-500 dark:text-slate-400">Est. 1–3 weeks</span>
+          </div>
+          <h4 class="mt-2 font-semibold">College Event Promotions</h4>
+          <p class="mt-1 text-xs text-slate-600 dark:text-slate-300">Poster packs, WhatsApp blasts, QR ticketing, and post-event analytics.</p>
+          <div class="mt-3 flex items-center justify-between text-[11px]">
+            <span class="rounded-full border border-slate-200 dark:border-white/10 px-2 py-1">₹1499/event</span>
+            <button class="rounded-xl bg-slate-900 text-white dark:bg-white dark:text-slate-900 px-2 py-1">See pack</button>
+          </div>
+        </div>
+
+        <div class="min-w-[300px] flex-1 rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-white/5 p-4">
+          <div class="flex items-center justify-between text-[11px]">
+            <span class="rounded-full bg-brand-500/10 px-2 py-1 text-brand-700 dark:text-brand-300">Digital</span>
+            <span class="text-slate-500 dark:text-slate-400">Est. 2 weeks</span>
+          </div>
+          <h4 class="mt-2 font-semibold">PYQ Recurrence Tracker</h4>
+          <p class="mt-1 text-xs text-slate-600 dark:text-slate-300">Topic-wise weightage, formula sheets, and quick-fire quizzes you can export.</p>
+          <div class="mt-3 flex items-center justify-between text-[11px]">
+            <span class="rounded-full border border-slate-200 dark:border-white/10 px-2 py-1">₹399</span>
+            <button class="rounded-xl bg-slate-900 text-white dark:bg-white dark:text-slate-900 px-2 py-1">Get now</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Study Zone -->
+<section id="study" class="py-14 lg:py-20">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-brand-600 dark:text-brand-400">Study Zone</p>
+        <h2 class="mt-1 font-display text-3xl sm:text-4xl font-extrabold tracking-tight">Class-wise notes, strategies & kits</h2>
+        <p class="mt-2 max-w-2xl text-slate-600 dark:text-slate-300">Downloadable PDFs, strategy decks, and exam blueprints curated for Boards and entrance prep.</p>
+      </div>
+      <div class="flex items-center gap-2 text-xs">
+        <div class="rounded-2xl border border-slate-200 dark:border-white/10 bg-white/70 dark:bg-white/5 p-1">
+          <button data-grade="all" class="grade-btn rounded-xl px-3 py-1.5 font-semibold bg-slate-900 text-white dark:bg-white dark:text-slate-900">All</button>
+          <button data-grade="9" class="grade-btn rounded-xl px-3 py-1.5">Class 9</button>
+          <button data-grade="10" class="grade-btn rounded-xl px-3 py-1.5">Class 10</button>
+          <button data-grade="11" class="grade-btn rounded-xl px-3 py-1.5">Class 11</button>
+          <button data-grade="12" class="grade-btn rounded-xl px-3 py-1.5">Class 12</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Subject Pills -->
+    <div class="mt-5 flex flex-wrap gap-2 text-xs">
+      <button class="subject-chip rounded-full bg-slate-900 text-white dark:bg-white dark:text-slate-900 px-3 py-1.5">All</button>
+      <button class="subject-chip rounded-full border border-slate-200 dark:border-white/10 px-3 py-1.5">Science</button>
+      <button class="subject-chip rounded-full border border-slate-200 dark:border-white/10 px-3 py-1.5">Mathematics</button>
+      <button class="subject-chip rounded-full border border-slate-200 dark:border-white/10 px-3 py-1.5">SST</button>
+      <button class="subject-chip rounded-full border border-slate-200 dark:border-white/10 px-3 py-1.5">English</button>
+      <button class="subject-chip rounded-full border border-slate-200 dark:border-white/10 px-3 py-1.5">Physics</button>
+      <button class="subject-chip rounded-full border border-slate-200 dark:border-white/10 px-3 py-1.5">Chemistry</button>
+      <button class="subject-chip rounded-full border border-slate-200 dark:border-white/10 px-3 py-1.5">Biology</button>
+    </div>
+
+    <!-- Resources Grid -->
+    <div id="resourceGrid" class="mt-6 grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      <!-- Item -->
+      <div data-grade="10" data-subject="science" class="group relative overflow-hidden rounded-3xl border border-slate-200 dark:border-white/10 bg-white dark:bg-ink-900 card-hover">
+        <div class="p-5">
+          <div class="flex items-start justify-between gap-3">
+            <div class="flex items-center gap-2">
+              <div class="inline-flex h-9 w-9 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-500 to-neon-500 text-white">
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/></svg>
+              </div>
+              <div>
+                <p class="text-[11px] uppercase tracking-wide text-slate-500 dark:text-slate-400">Class 10 · Science</p>
+                <p class="font-semibold">One-Shot Notes (PDF)</p>
+              </div>
+            </div>
+            <span class="rounded-full bg-emerald-500/10 px-2 py-1 text-[11px] text-emerald-700 dark:text-emerald-300">Free</span>
+          </div>
+
+          <ul class="mt-3 space-y-1.5 text-xs text-slate-600 dark:text-slate-300 list-disc pl-5">
+            <li>All chapters, crisp definitions & diagrams</li>
+            <li>Formula list + unit conversions</li>
+            <li>30 must-solve numericals</li>
+          </ul>
+
+          <div class="mt-4 flex items-center justify-between">
+            <div class="flex items-center gap-2 text-[11px] text-slate-500 dark:text-slate-400">
+              <span class="inline-flex items-center gap-1"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 5v14M5 12h14"/></svg> 12 pages</span>
+              <span>•</span>
+              <span>Updated Aug 2025</span>
+            </div>
+            <button class="inline-flex items-center gap-2 rounded-2xl bg-slate-900 text-white dark:bg-white dark:text-slate-900 px-3 py-1.5 text-xs font-semibold">
+              Download
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Item -->
+      <div data-grade="12" data-subject="physics" class="group relative overflow-hidden rounded-3xl border border-slate-200 dark:border-white/10 bg-white dark:bg-ink-900 card-hover">
+        <div class="p-5">
+          <div class="flex items-start justify-between gap-3">
+            <div class="flex items-center gap-2">
+              <div class="inline-flex h-9 w-9 items-center justify-center rounded-2xl bg-gradient-to-br from-purple-500 to-brand-500 text-white">
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 3h18v18H3zM3 9h18M9 3v18"/></svg>
+              </div>
+              <div>
+                <p class="text-[11px] uppercase tracking-wide text-slate-500 dark:text-slate-400">Class 12 · Physics</p>
+                <p class="font-semibold">PYQ Recurrence Pack</p>
+              </div>
+            </div>
+            <span class="rounded-full bg-brand-500/10 px-2 py-1 text-[11px] text-brand-700 dark:text-brand-300">₹199</span>
+          </div>
+
+          <ul class="mt-3 space-y-1.5 text-xs text-slate-600 dark:text-slate-300 list-disc pl-5">
+            <li>Topic-wise weightage (last 10 yrs)</li>
+            <li>Formula map & quick derivations</li>
+            <li>Top 120 problems (solutions)</li>
+          </ul>
+
+          <div class="mt-4 flex items-center justify-between">
+            <div class="flex items-center gap-2 text-[11px] text-slate-500 dark:text-slate-400">
+              <span>36 pages</span>
+              <span>•</span>
+              <span>Works offline</span>
+            </div>
+            <button class="inline-flex items-center gap-2 rounded-2xl bg-gradient-to-r from-brand-600 to-neon-500 px-3 py-1.5 text-xs font-semibold text-white">
+              Buy & Download
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 12h14"/><path d="M13 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Item -->
+      <div data-grade="10" data-subject="mathematics" class="group relative overflow-hidden rounded-3xl border border-slate-200 dark:border-white/10 bg-white dark:bg-ink-900 card-hover">
+        <div class="p-5">
+          <div class="flex items-start justify-between gap-3">
+            <div class="flex items-center gap-2">
+              <div class="inline-flex h-9 w-9 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-500 to-brand-500 text-white">
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 19h16M4 5h16M9 5v14M15 5v14"/></svg>
+              </div>
+              <div>
+                <p class="text-[11px] uppercase tracking-wide text-slate-500 dark:text-slate-400">Class 10 · Maths</p>
+                <p class="font-semibold">Formula Wall & Drills</p>
+              </div>
+            </div>
+            <span class="rounded-full bg-emerald-500/10 px-2 py-1 text-[11px] text-emerald-700 dark:text-emerald-300">Free</span>
+          </div>
+
+          <ul class="mt-3 space-y-1.5 text-xs text-slate-600 dark:text-slate-300 list-disc pl-5">
+            <li>One-page formula wall (printable)</li>
+            <li>50 pattern drills with answers</li>
+            <li>Common error traps</li>
+          </ul>
+
+          <div class="mt-4 flex items-center justify-between">
+            <div class="flex items-center gap-2 text-[11px] text-slate-500 dark:text-slate-400">
+              <span>8 pages</span>
+              <span>•</span>
+              <span>Printer-friendly</span>
+            </div>
+            <button class="inline-flex items-center gap-2 rounded-2xl bg-slate-900 text-white dark:bg-white dark:text-slate-900 px-3 py-1.5 text-xs font-semibold">
+              Download
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Item -->
+      <div data-grade="9" data-subject="sst" class="group relative overflow-hidden rounded-3xl border border-slate-200 dark:border-white/10 bg-white dark:bg-ink-900 card-hover">
+        <div class="p-5">
+          <div class="flex items-start justify-between gap-3">
+            <div class="flex items-center gap-2">
+              <div class="inline-flex h-9 w-9 items-center justify-center rounded-2xl bg-gradient-to-br from-amber-500 to-orange-500 text-white">
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
+              </div>
+              <div>
+                <p class="text-[11px] uppercase tracking-wide text-slate-500 dark:text-slate-400">Class 9 · SST</p>
+                <p class="font-semibold">Mind-map Atlas</p>
+              </div>
+            </div>
+            <span class="rounded-full bg-emerald-500/10 px-2 py-1 text-[11px] text-emerald-700 dark:text-emerald-300">Free</span>
+          </div>
+
+          <ul class="mt-3 space-y-1.5 text-xs text-slate-600 dark:text-slate-300 list-disc pl-5">
+            <li>History timelines & cause-effect</li>
+            <li>Geo map keys & keywords</li>
+            <li>Civics flowcharts</li>
+          </ul>
+
+          <div class="mt-4 flex items-center justify-between">
+            <div class="flex items-center gap-2 text-[11px] text-slate-500 dark:text-slate-400">
+              <span>16 pages</span>
+              <span>•</span>
+              <span>Great for revision</span>
+            </div>
+            <button class="inline-flex items-center gap-2 rounded-2xl bg-slate-900 text-white dark:bg-white dark:text-slate-900 px-3 py-1.5 text-xs font-semibold">
+              Download
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Item -->
+      <div data-grade="11" data-subject="chemistry" class="group relative overflow-hidden rounded-3xl border border-slate-200 dark:border-white/10 bg-white dark:bg-ink-900 card-hover">
+        <div class="p-5">
+          <div class="flex items-start justify-between gap-3">
+            <div class="flex items-center gap-2">
+              <div class="inline-flex h-9 w-9 items-center justify-center rounded-2xl bg-gradient-to-br from-rose-500 to-pink-500 text-white">
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M8 12h8"/></svg>
+              </div>
+              <div>
+                <p class="text-[11px] uppercase tracking-wide text-slate-500 dark:text-slate-400">Class 11 · Chemistry</p>
+                <p class="font-semibold">Reaction Map Deck</p>
+              </div>
+            </div>
+            <span class="rounded-full bg-brand-500/10 px-2 py-1 text-[11px] text-brand-700 dark:text-brand-300">₹99</span>
+          </div>
+
+          <ul class="mt-3 space-y-1.5 text-xs text-slate-600 dark:text-slate-300 list-disc pl-5">
+            <li>Organic conversions at a glance</li>
+            <li>Mechanism patterns</li>
+            <li>Named reactions quick card</li>
+          </ul>
+
+          <div class="mt-4 flex items-center justify-between">
+            <div class="flex items-center gap-2 text-[11px] text-slate-500 dark:text-slate-400">
+              <span>24 cards</span>
+              <span>•</span>
+              <span>Printable / Anki-ready</span>
+            </div>
+            <button class="inline-flex items-center gap-2 rounded-2xl bg-gradient-to-r from-brand-600 to-neon-500 px-3 py-1.5 text-xs font-semibold text-white">
+              Buy
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 12h14"/><path d="M13 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Item -->
+      <div data-grade="12" data-subject="biology" class="group relative overflow-hidden rounded-3xl border border-slate-200 dark:border-white/10 bg-white dark:bg-ink-900 card-hover">
+        <div class="p-5">
+          <div class="flex items-start justify-between gap-3">
+            <div class="flex items-center gap-2">
+              <div class="inline-flex h-9 w-9 items-center justify-center rounded-2xl bg-gradient-to-br from-green-500 to-emerald-500 text-white">
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 2a7 7 0 017 7c0 5-7 13-7 13S5 14 5 9a7 7 0 017-7z"/></svg>
+              </div>
+              <div>
+                <p class="text-[11px] uppercase tracking-wide text-slate-500 dark:text-slate-400">Class 12 · Biology</p>
+                <p class="font-semibold">Diagram Drill Book</p>
+              </div>
+            </div>
+            <span class="rounded-full bg-emerald-500/10 px-2 py-1 text-[11px] text-emerald-700 dark:text-emerald-300">Free</span>
+          </div>
+
+          <ul class="mt-3 space-y-1.5 text-xs text-slate-600 dark:text-slate-300 list-disc pl-5">
+            <li>Labelled diagrams (exam style)</li>
+            <li>Keywords to fetch marks</li>
+            <li>Common mistakes to avoid</li>
+          </ul>
+
+          <div class="mt-4 flex items-center justify-between">
+            <div class="flex items-center gap-2 text-[11px] text-slate-500 dark:text-slate-400">
+              <span>18 pages</span>
+              <span>•</span>
+              <span>High-scoring</span>
+            </div>
+            <button class="inline-flex items-center gap-2 rounded-2xl bg-slate-900 text-white dark:bg-white dark:text-slate-900 px-3 py-1.5 text-xs font-semibold">
+              Download
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Strategy Cards -->
+    <div class="mt-10 grid lg:grid-cols-3 gap-5">
+      <div class="rounded-3xl border border-slate-200 dark:border-white/10 bg-white dark:bg-ink-900 p-5">
+        <div class="flex items-center justify-between">
+          <h3 class="font-display text-lg font-bold">30-Day Exam Plan</h3>
+          <span class="rounded-full bg-brand-500/10 px-2 py-1 text-[11px] font-semibold text-brand-700 dark:text-brand-300">Boards</span>
+        </div>
+        <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">A day-by-day plan with revision blocks, PYQ sprints, and checklists. Stick to this and you’re set.</p>
+        <div class="mt-4 flex items-center justify-between text-xs">
+          <span class="text-slate-500 dark:text-slate-400">Includes tracker</span>
+          <button class="rounded-2xl bg-slate-900 text-white dark:bg-white dark:text-slate-900 px-3 py-1.5">Download</button>
+        </div>
+      </div>
+
+      <div class="rounded-3xl border border-slate-200 dark:border-white/10 bg-white dark:bg-ink-900 p-5">
+        <div class="flex items-center justify-between">
+          <h3 class="font-display text-lg font-bold">PYQ Recurrence Cheat-sheet</h3>
+          <span class="rounded-full bg-emerald-500/10 px-2 py-1 text-[11px] font-semibold text-emerald-700 dark:text-emerald-300">Entrance</span>
+        </div>
+        <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">What repeats, how often, and what to skip. Spend your time where the marks are.</p>
+        <div class="mt-4 flex items-center justify-between text-xs">
+          <span class="text-slate-500 dark:text-slate-400">Updated 2025</span>
+          <button class="rounded-2xl bg-gradient-to-r from-brand-600 to-neon-500 px-3 py-1.5 text-white">Get it</button>
+        </div>
+      </div>
+
+      <div class="rounded-3xl border border-slate-200 dark:border-white/10 bg-white dark:bg-ink-900 p-5">
+        <div class="flex items-center justify-between">
+          <h3 class="font-display text-lg font-bold">Daily 90-Min Focus Routine</h3>
+          <span class="rounded-full bg-purple-500/10 px-2 py-1 text-[11px] font-semibold text-purple-700 dark:text-purple-300">Habits</span>
+        </div>
+        <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">Sprints, active recall, interleaving and a close-of-day win list that compounds.</p>
+        <div class="mt-4 flex items-center justify-between text-xs">
+          <span class="text-slate-500 dark:text-slate-400">With timers</span>
+          <button class="rounded-2xl bg-slate-900 text-white dark:bg-white dark:text-slate-900 px-3 py-1.5">Open</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Earn System -->
+<section id="earn" class="py-14 lg:py-20 bg-slate-50 dark:bg-ink-900/40">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="grid lg:grid-cols-12 gap-8">
+      <div class="lg:col-span-7">
+        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-brand-600 dark:text-brand-400">Earn Money</p>
+        <h2 class="mt-1 font-display text-3xl sm:text-4xl font-extrabold tracking-tight">Turn effort into income</h2>
+        <p class="mt-2 max-w-2xl text-slate-600 dark:text-slate-300">Earn points for publishing quality content, referrals, and premium shares. Convert points weekly. No hidden cuts.</p>
+
+        <div class="mt-6 grid sm:grid-cols-2 gap-4">
+          <div class="rounded-3xl border border-slate-200 dark:border-white/10 bg-white dark:bg-ink-900 p-5">
+            <div class="flex items-center justify-between">
+              <h3 class="font-semibold">Content Points</h3>
+              <span class="rounded-full bg-emerald-500/10 px-2 py-1 text-[11px] text-emerald-700 dark:text-emerald-300">Stable</span>
+            </div>
+            <div class="mt-4 space-y-2 text-sm">
+              <div class="flex items-center justify-between">
+                <span class="text-slate-600 dark:text-slate-300">Views (per 1k)</span>
+                <span class="font-mono">+90 pts</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="text-slate-600 dark:text-slate-300">Saves</span>
+                <span class="font-mono">+35 pts</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="text-slate-600 dark:text-slate-300">Comments</span>
+                <span class="font-mono">+15 pts</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="text-slate-600 dark:text-slate-300">Shares</span>
+                <span class="font-mono">+20 pts</span>
+              </div>
+            </div>
+            <div class="mt-4 h-px bg-slate-200 dark:bg-white/10"></div>
+            <div class="mt-3 flex items-center justify-between text-xs">
+              <span class="text-slate-500 dark:text-slate-400">Quality multiplier up to 1.8×</span>
+              <button class="rounded-2xl border border-slate-200 dark:border-white/10 px-2 py-1">Rules</button>
+            </div>
+          </div>
+
+          <div class="rounded-3xl border border-slate-200 dark:border-white/10 bg-white dark:bg-ink-900 p-5">
+            <div class="flex items-center justify-between">
+              <h3 class="font-semibold">Referrals</h3>
+              <span class="rounded-full bg-brand-500/10 px-2 py-1 text-[11px] text-brand-700 dark:text-brand-300">Fast</span>
+            </div>
+            <div class="mt-4 space-y-2 text-sm">
+              <div class="flex items-center justify-between">
+                <span class="text-slate-600 dark:text-slate-300">Signup with publish</span>
+                <span class="font-mono">₹120</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="text-slate-600 dark:text-slate-300">5+ referrals (bonus)</span>
+                <span class="font-mono">₹300</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="text-slate-600 dark:text-slate-300">Monthly rollover</span>
+                <span class="font-mono">Yes</span>
+              </div>
+            </div>
+            <div class="mt-4 rounded-2xl border border-dashed border-slate-300 dark:border-white/15 p-3 text-xs">
+              <div class="flex items-center justify-between">
+                <span class="text-slate-600 dark:text-slate-300">Your referral link</span>
+                <button id="copyRef" class="rounded-xl bg-slate-900 text-white dark:bg-white dark:text-slate-900 px-2 py-1">Copy</button>
+              </div>
+              <div class="mt-2 font-mono text-[11px] break-all bg-slate-50 dark:bg-white/5 p-2 rounded-xl select-all">https://learnloop.app/r/anya7x</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Conversion & Payout -->
+        <div class="mt-6 rounded-3xl border border-slate-200 dark:border-white/10 bg-white dark:bg-ink-900 p-5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h3 class="font-semibold">Points → Money</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Weekly auto-conversion. ₹1 ≈ 12 points.</p>
+            </div>
+            <div class="flex items-center gap-2 text-xs">
+              <button class="rounded-2xl border border-slate-200 dark:border-white/10 px-3 py-1.5">History</button>
+              <button class="rounded-2xl bg-gradient-to-r from-brand-600 to-neon-500 px-3 py-1.5 text-white">Withdraw</button>
+            </div>
+          </div>
+
+          <div class="mt-4 grid sm:grid-cols-3 gap-3">
+            <div class="rounded-2xl border border-slate-200 dark:border-white/10 p-3">
+              <p class="text-[11px] uppercase tracking-wide text-slate-500 dark:text-slate-400">This week points</p>
+              <p class="mt-1 font-display text-2xl font-bold">2,340</p>
+            </div>
+            <div class="rounded-2xl border border-slate-200 dark:border-white/10 p-3">
+              <p class="text-[11px] uppercase tracking-wide text-slate-500 dark:text-slate-400">Conversion</p>
+              <p class="mt-1 font-display text-2xl font-bold">₹195</p>
+            </div>
+            <div class="rounded-2xl border border-slate-200 dark:border-white/10 p-3">
+              <p class="text-[11px] uppercase tracking-wide text-slate-500 dark:text-slate-400">Payout method</p>
+              <div class="mt-2 flex items-center gap-2">
+                <span class="inline-flex h-6 items-center rounded-full bg-slate-900 text-white dark:bg-white dark:text-slate-900 px-2 text-[11px]">UPI</span>
+                <button class="text-[11px] underline">Change</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-4 flex items-center gap-2 text-[11px] text-slate-500 dark:text-slate-400">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+            Next conversion on Sunday 11:30 IST. Minimum ₹250 to transfer.
+          </div>
+        </div>
+      </div>
+
+      <!-- Referral Heatmap / Activity -->
+      <div class="lg:col-span-5">
+        <div class="rounded-3xl border border-slate-200 dark:border-white/10 bg-white dark:bg-ink-900 p-5">
+          <div class="flex items-center justify-between">
+            <h3 class="font-semibold">Activity & Earnings</h3>
+            <div class="flex items-center gap-1 text-[11px]">
+              <button class="rounded-lg bg-slate-900 text-white dark:bg-white dark:text-slate-900 px-2 py-1">Week</button>
+              <button class="rounded-lg border border-slate-200 dark:border-white/10 px-2 py-1">Month</button>
+            </div>
+          </div>
+
+          <!-- Simple SVG spark & bars -->
+          <div class="mt-4">
+            <div class="rounded-2xl border border-slate-200 dark:border-white/10 p-3">
+              <div class="flex items-end justify-between h-28">
+                <!-- Bars -->
+                <div class="w-6">
+                  <div class="h-10 rounded-md bg-gradient-to-t from-brand-500 to-neon-500"></div>
+                  <p class="mt-1 text-center text-[10px] text-slate-500 dark:text-slate-400">S</p>
+                </div>
+                <div class="w-6">
+                  <div class="h-16 rounded-md bg-gradient-to-t from-brand-500 to-neon-500"></div>
+                  <p class="mt-1 text-center text-[10px] text-slate-500 dark:text-slate-400">M</p>
+                </div>
+                <div class="w-6">
+                  <div class="h-8 rounded-md bg-gradient-to-t from-brand-500 to-neon-500"></div>
+                  <p class="mt-1 text-center text-[10px] text-slate-500 dark:text-slate-400">T</p>
+                </div>
+                <div class="w-6">
+                  <div class="h-20 rounded-md bg-gradient-to-t from-brand-500 to-neon-500"></div>
+                  <p class="mt-1 text-center text-[10px] text-slate-500 dark:text-slate-400">W</p>
+                </div>
+                <div class="w-6">
+                  <div class="h-14 rounded-md bg-gradient-to-t from-brand-500 to-neon-500"></div>
+                  <p class="mt-1 text-center text-[10px] text-slate-500 dark:text-slate-400">T</p>
+                </div>
+                <div class="w-6">
+                  <div class="h-18 rounded-md bg-gradient-to-t from-brand-500 to-neon-500"></div>
+                  <p class="mt-1 text-center text-[10px] text-slate-500 dark:text-slate-400">F</p>
+                </div>
+                <div class="w-6">
+                  <div class="h-12 rounded-md bg-gradient-to-t from-brand-500 to-neon-500"></div>
+                  <p class="mt-1 text-center text-[10px] text-slate-500 dark:text-slate-400">S</p>
+                </div>
+              </div>
+
+              <div class="mt-3 grid grid-cols-3 gap-2 text-center text-[11px]">
+                <div class="rounded-xl bg-slate-50 dark:bg-white/5 p-2">
+                  <p class="text-slate-500 dark:text-slate-400">Stories</p>
+                  <p class="font-semibold">6</p>
+                </div>
+                <div class="rounded-xl bg-slate-50 dark:bg-white/5 p-2">
+                  <p class="text-slate-500 dark:text-slate-400">Saves</p>
+                  <p class="font-semibold">214</p>
+                </div>
+                <div class="rounded-xl bg-slate-50 dark:bg-white/5 p-2">
+                  <p class="text-slate-500 dark:text-slate-400">Referrals</p>
+                  <p class="font-semibold">3</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-3 rounded-2xl border border-slate-200 dark:border-white/10 p-3">
+              <div class="flex items-center justify-between text-sm">
+                <p class="font-semibold">Estimate next payout</p>
+                <p class="font-mono">₹420–₹560</p>
+              </div>
+              <div class="mt-2 h-2 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-white/10">
+                <div class="h-full w-3/5 bg-gradient-to-r from-brand-500 to-neon-500"></div>
+              </div>
+              <p class="mt-2 text-[11px] text-slate-500 dark:text-slate-400">Reach ₹250 to enable instant transfer this week.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Badges -->
+        <div class="mt-5 rounded-3xl border border-slate-200 dark:border-white/10 bg-white dark:bg-ink-900 p-5">
+          <h3 class="font-semibold">Milestone Badges</h3>
+          <div class="mt-3 grid grid-cols-3 gap-3 text-center">
+            <div class="rounded-2xl border border-slate-200 dark:border-white/10 p-3">
+              <div class="mx-auto grid h-10 w-10 place-items-center rounded-2xl bg-gradient-to-br from-amber-400 to-yellow-300 text-amber-900">
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              </div>
+              <p class="mt-2 text-[11px] font-semibold">Creator</p>
+              <p class="text-[10px] text-slate-500 dark:text-slate-400">5 stories</p>
+            </div>
+            <div class="rounded-2xl border border-slate-200 dark:border-white/10 p-3 opacity-60">
+              <div class="mx-auto grid h-10 w-10 place-items-center rounded-2xl bg-slate-200 dark:bg-white/10">
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 12h16M12 4v16"/></svg>
+              </div>
+              <p class="mt-2 text-[11px] font-semibold">Top 1%</p>
+              <p class="text-[10px] text-slate-500 dark:text-slate-400">Earn 5k this month</p>
+            </div>
+            <div class="rounded-2xl border border-slate-200 dark:border-white/10 p-3 opacity-60">
+              <div class="mx-auto grid h-10 w-10 place-items-center rounded-2xl bg-slate-200 dark:bg-white/10">
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M8 12h8"/></svg>
+              </div>
+              <p class="mt-2 text-[11px] font-semibold">Mentor</p>
+              <p class="text-[10px] text-slate-500 dark:text-slate-400">Guide 10 peers</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Premium -->
+<section id="premium" class="py-14 lg:py-20">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="grid lg:grid-cols-2 gap-8 items-start">
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-brand-600 dark:text-brand-400">Premium Membership</p>
+        <h2 class="mt-1 font-display text-3xl sm:text-4xl font-extrabold tracking-tight">Level up your outcomes</h2>
+        <p class="mt-2 text-slate-600 dark:text-slate-300">Unlock advanced business ideas, high-quality note packs, mentorship office hours, and an ad-free experience. Built for students who want results.</p>
+
+        <div class="mt-6 grid sm:grid-cols-2 gap-4">
+          <div class="rounded-3xl border border-slate-200 dark:border-white/10 bg-white dark:bg-ink-900 p-5">
+            <div class="flex items-center gap-2">
+              <div class="inline-flex h-9 w-9 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-500 to-neon-500 text-white">
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              </div>
+              <h3 class="font-semibold">Exclusive Ideas</h3>
+            </div>
+            <ul class="mt-3 space-y-1.5 text-sm text-slate-600 dark:text-slate-300 list-disc pl-5">
+              <li>High-leverage micro-SaaS playbooks</li>
+              <li>Local service automation stacks</li>
+              <li>Outreach & conversion systems</li>
+            </ul>
+          </div>
+
+          <div class="rounded-3xl border border-slate-200 dark:border-white/10 bg-white dark:bg-ink-900 p-5">
+            <div class="flex items-center gap-2">
+              <div class="inline-flex h-9 w-9 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-500 to-brand-500 text-white">
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/></svg>
+              </div>
+              <h3 class="font-semibold">Premium Notes</h3>
+            </div>
+            <ul class="mt-3 space-y-1.5 text-sm text-slate-600 dark:text-slate-300 list-disc pl-5">
+              <li>Advanced solution sets</li>
+              <li>Recurrence trackers</li>
+              <li>Printable formula walls</li>
+            </ul>
+          </div>
+
+          <div class="rounded-3xl border border-slate-200 dark:border-white/10 bg-white dark:bg-ink-900 p-5">
+            <div class="flex items-center gap-2">
+              <div class="inline-flex h-9 w-9 items-center justify-center rounded-2xl bg-gradient-to-br from-purple-500 to-brand-500 text-white">
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M17 21v-2a4 4 0 00-4-4H7a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+              </div>
+              <h3 class="font-semibold">Mentorship</h3>
+            </div>
+            <ul class="mt-3 space-y-1.5 text-sm text-slate-600 dark:text-slate-300 list-disc pl-5">
+              <li>Bi-weekly office hours</li>
+              <li>Portfolio & pitch review</li>
+              <li>1:1 mock interviews</li>
+            </ul>
+          </div>
+
+          <div class="rounded-3xl border border-slate-200 dark:border-white/10 bg-white dark:bg-ink-900 p-5">
+            <div class="flex items-center gap-2">
+              <div class="inline-flex h-9 w-9 items-center justify-center rounded-2xl bg-gradient-to-br from-amber-500 to-orange-500 text-white">
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 12h16M12 4v16"/></svg>
+              </div>
+              <h3 class="font-semibold">Ad-Free</h3>
+            </div>
+            <ul class="mt-3 space-y-1.5 text-sm text-slate-600 dark:text-slate-300 list-disc pl-5">
+              <li>Clean reading mode</li>
+              <li>Priority support</li>
+              <li>Early access to features</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="mt-6 rounded-3xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-white/5 p-5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <div class="inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-500 to-neon-500 text-white">
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 1v22M1 12h22"/></svg>
+              </div>
+              <div>
+                <p class="text-sm font-semibold">Annual plan saves 40%</p>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Cancel anytime. Instant access.</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-2">
+              <button id="toggleBilling" class="rounded-2xl border border-slate-200 dark:border-white/10 px-3 py-1.5 text-xs">
+                Monthly
+              </button>
+              <button class="rounded-2xl bg-slate-900 text-white dark:bg-white dark:text-slate-900 px-3 py-1.5 text-xs font-semibold">Start 7-day free trial</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pricing -->
+      <div class="premium-glow rounded-3xl border border-purple-300/60 dark:border-purple-400/30 bg-gradient-to-b from-white to-slate-50 dark:from-ink-900 dark:to-ink-900 p-6">
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="text-xs uppercase tracking-wide text-purple-700 dark:text-purple-300 font-semibold">Premium</p>
+            <h3 class="font-display text-2xl font-extrabold">LearnLoop Plus</h3>
+          </div>
+          <span class="rounded-full bg-purple-500/10 px-2 py-1 text-[11px] font-semibold text-purple-700 dark:text-purple-300">Most popular</span>
+        </div>
+
+        <div class="mt-4 flex items-baseline gap-2">
+          <span id="priceMain" class="font-display text-4xl font-extrabold">₹299</span>
+          <span class="text-slate-500 dark:text-slate-400">/month</span>
+          <span class="ml-2 rounded-full bg-emerald-500/10 px-2 py-0.5 text-[11px] text-emerald-700 dark:text-emerald-300">7-day free trial</span>
+        </div>
+
+        <ul class="mt-5 space-y-2.5 text-sm">
+          <li class="flex items-start gap-2">
+            <svg class="mt-0.5 h-4 w-4 flex-none" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 6L9 17l-5-5"/></svg>
+            <span>Exclusive business blueprints & swipe files</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <svg class="mt-0.5 h-4 w-4 flex-none" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 6L9 17l-5-5"/></svg>
+            <span>High-quality notes, PYQ trackers & formula walls</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <svg class="mt-0.5 h-4 w-4 flex-none" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 6L9 17l-5-5"/></svg>
+            <span>Office hours, portfolio reviews & interview mocks</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <svg class="mt-0.5 h-4 w-4 flex-none" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 6L9 17l-5-5"/></svg>
+            <span>Ad-free reading + priority support</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <svg class="mt-0.5 h-4 w-4 flex-none" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 6L9 17l-5-5"/></svg>
+            <span>Bonus point multipliers on earnings</span>
+          </li>
+        </ul>
+
+        <div class="mt-6 rounded-2xl border border-dashed border-purple-300/60 dark:border-purple-400/30 p-3 text-xs">
+          <div class="flex items-center justify-between">
+            <span>Refer 3 friends → get 1 month free</span>
+            <button class="rounded-xl bg-purple-600 px-2 py-1 text-white">Copy invite</button>
+          </div>
+        </div>
+
+        <div class="mt-5">
+          <button id="payBtn" class="shine relative w-full rounded-2xl bg-gradient-to-r from-purple-600 to-brand-600 py-3 font-semibold text-white shadow-glow">
+            Start free trial
+          </button>
+          <p class="mt-2 text-center text-[11px] text-slate-500 dark:text-slate-400">We use Razorpay, Stripe & UPI. Secure checkout.</p>
+
+          <div class="mt-4 flex items-center justify-center gap-3 opacity-70">
+            <img src="https://dummyimage.com/48x30/fff/0b1020&text=UPI" alt="" class="h-7 rounded">
+            <img src="https://dummyimage.com/56x30/fff/0b1020&text=RAZORPAY" alt="" class="h-7 rounded">
+            <img src="https://dummyimage.com/52x30/fff/0b1020&text=VISA" alt="" class="h-7 rounded">
+            <img src="https://dummyimage.com/52x30/fff/0b1020&text=MC" alt="" class="h-7 rounded">
+          </div>
+        </div>
+
+        <div class="mt-5 rounded-2xl border border-slate-200 dark:border-white/10 p-3 text-xs">
+          <div class="flex items-start gap-2">
+            <svg class="mt-0.5 h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l2 2"/></svg>
+            <p>Cancel anytime in Settings. No questions asked. Keep your notes & downloads forever.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FAQ -->
+    <div class="mt-10 grid lg:grid-cols-3 gap-5">
+      <div class="lg:col-span-2 rounded-3xl border border-slate-200 dark:border-white/10 bg-white dark:bg-ink-900">
+        <div class="p-5 border-b border-slate-200 dark:border-white/10">
+          <h3 class="font-display text-xl font-bold">Frequently asked</h3>
+        </div>
+        <div class="divide-y divide-slate-200 dark:divide-white/5">
+          <details class="group p-5">
+            <summary class="flex cursor-pointer list-none items-center justify-between">
+              <span class="font-semibold">How does the 7-day free trial work?</span>
+              <svg class="h-5 w-5 transition-transform group-open:rotate-45" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 5v14M5 12h14"/></svg>
+            </summary>
+            <p class="mt-3 text-sm text-slate-600 dark:text-slate-300">You get full access for 7 days. We’ll remind you 24 hours before billing. Cancel anytime from your dashboard—no charges if cancelled during trial.</p>
+          </details>
+
+          <details class="group p-5">
+            <summary class="flex cursor-pointer list-none items-center justify-between">
+              <span class="font-semibold">Can I keep my downloads if I cancel?</span>
+              <svg class="h-5 w-5 transition-transform group-open:rotate-45" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 5v14M5 12h14"/></svg>
+            </summary>
+            <p class="mt-3 text-sm text-slate-600 dark:text-slate-300">Yes. Anything you’ve downloaded stays with you. Premium tools and updates require an active plan.</p>
+          </details>
+
+          <details class="group p-5">
+            <summary class="flex cursor-pointer list-none items-center justify-between">
+              <span class="font-semibold">How do earnings & payouts work?</span>
+              <svg class="h-5 w-5 transition-transform group-open:rotate-45" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 5v14M5 12h14"/></svg>
+            </summary>
+            <p class="mt-3 text-sm text-slate-600 dark:text-slate-300">Points are earned via views, saves, comments, shares and referrals. Weekly, points convert to money (₹1 ≈ 12 pts). Payouts via UPI/Paytm/bank.</p>
+          </details>
+
+          <details class="group p-5">
+            <summary class="flex cursor-pointer list-none items-center justify-between">
+              <span class="font-semibold">Is there a student discount?</span>
+              <svg class="h-5 w-5 transition-transform group-open:rotate-45" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 5v14M5 12h14"/></svg>
+            </summary>
+            <p class="mt-3 text-sm text-slate-600 dark:text-slate-300">Annual plans include 40% savings. We also run referral bonuses and scholarship codes from time to time—watch the announcements bar.</p>
+          </details>
+        </div>
+      </div>
+
+      <div class="rounded-3xl border border-slate-200 dark:border-white/10 bg-white dark:bg-ink-900 p-5">
+        <h3 class="font-display text-lg font-bold">Need help?</h3>
+        <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">We’re here 10am–7pm IST. Premium members get priority replies.</p>
+
+        <div class="mt-4 space-y-2">
+          <button class="w-full rounded-2xl bg-slate-900 text-white dark:bg-white dark:text-slate-900 px-4 py-2 text-sm font-semibold">Chat with support</button>
+          <button class="w-full rounded-2xl border border-slate-200 dark:border-white/10 px-4 py-2 text-sm">Email us</button>
+        </div>
+
+        <div class="mt-4 rounded-2xl border border-dashed border-slate-300 dark:border-white/15 p-3 text-xs">
+          <p class="text-slate-600 dark:text-slate-300">Tip: add your phone number to earn an extra 1.2× points for 7 days.</p>
+        </div>
+
+        <div class="mt-4 flex items-center gap-2 text-[11px] text-slate-500 dark:text-slate-400">
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 1v22M1 12h22"/></svg>
+          All payments are encrypted & PCI compliant.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Dashboard Preview -->
+<section class="py-14 lg:py-20 bg-slate-50 dark:bg-ink-900/40">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-brand-600 dark:text-brand-400">Dashboard</p>
+        <h2 class="mt-1 font-display text-3xl sm:text-4xl font-extrabold tracking-tight">Your growth, in one place</h2>
+        <p class="mt-2 max-w-2xl text-slate-600 dark:text-slate-300">Track earnings, content performance, referrals, and learning streaks. Take action from suggestions.</p>
+      </div>
+      <div class="flex items-center gap-2 text-xs">
+        <button class="rounded-2xl border border-slate-200 dark:border-white/10 bg-white/70 dark:bg-white/5 px-3 py-2">Export CSV</button>
+        <button class="rounded-2xl bg-gradient-to-r from-brand-600 to-neon-500 px-3 py-2 font-semibold text-white">Open full dashboard</button>
+      </div>
+    </div>
+
+    <div class="mt-6 grid lg:grid-cols-12 gap-5">
+      <!-- Left -->
+      <div class="lg:col-span-8 space-y-5">
+        <div class="rounded-3xl border border-slate-200 dark:border-white/10 bg-white dark:bg-ink-900 p-5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <img src="https://i.pravatar.cc/80?img=14" class="h-10 w-10 rounded-2xl object-cover ring-1 ring-slate-200 dark:ring-white/10" alt="">
+              <div>
+                <p class="font-semibold">Hello, Aanya 👋</p>
+                <p class="text-xs text-slate-500 dark:text-slate-400">You’re on a 6-day learning streak. Keep it up!</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="rounded-full bg-emerald-500/10 px-2 py-1 text-[11px] text-emerald-700 dark:text-emerald-300">Premium</span>
+              <button class="rounded-2xl border border-slate-200 dark:border-white/10 px-3 py-1.5 text-xs">Settings</button>
+            </div>
+          </div>
+
+          <div class="mt-5 grid sm:grid-cols-3 gap-3">
+            <div class="rounded-2xl border border-slate-200 dark:border-white/10 p-4">
+              <p class="text-[11px] uppercase tracking-wide text-slate-500 dark:text-slate-400">Earnings (MTD)</p>
+              <p class="mt-1 font-display text-2xl font-bold">₹2,780</p>
+              <div class="mt-2 flex items-center gap-2 text-[11px] text-emerald-600 dark:text-emerald-400">
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 15l7-7 7 7"/></svg>
+                +18% vs last month
+              </div>
+            </div>
+            <div class="rounded-2xl border border-slate-200 dark:border-white/10 p-4">
+              <p class="text-[11px] uppercase tracking-wide text-slate-500 dark:text-slate-400">Content views</p>
+              <p class="mt-1 font-display text-2xl font-bold">84.6k</p>
+              <div class="mt-2 flex items-center gap-2 text-[11px] text-emerald-600 dark:text-emerald-400">
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 15l7-7 7 7"/></svg>
+                +9% this week
+              </div>
+            </div>
+            <div class="rounded-2xl border border-slate-200 dark:border-white/10 p-4">
+              <p class="text-[11px] uppercase tracking-wide text-slate-500 dark:text-slate-400">Referrals</p>
+              <p class="mt-1 font-display text-2xl font-bold">7</p>
+              <div class="mt-2 flex items-center gap-2 text-[11px] text-slate-500 dark:text-slate-400">
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+                Next bonus at 10
+              </div>
+            </div>
+          </div>
+
+          <!-- Tiny chart -->
+          <div class="mt-5 rounded-2xl border border-slate-200 dark:border-white/10 p-4">
+            <div class="flex items-center justify-between">
+              <p class="text-sm font-semibold">Views & Earnings Trend</p>
+              <div class="flex items-center gap-2 text-[11px]">
+                <span class="inline-flex items-center gap-1"><span class="h-2 w-2 rounded-full bg-brand-500"></span> Views</span>
+                <span class="inline-flex items-center gap-1"><span class="h-2 w-2 rounded-full bg-emerald-500"></span> ₹</span>
+              </div>
+            </div>
+
+            <!-- Simple inline SVG chart -->
+            <svg viewBox="0 0 600 160" class="mt-3 w-full h-40">
+              <defs>
+                <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#6366f1" stop-opacity="0.35"/>
+                  <stop offset="100%" stop-color="#6366f1" stop-opacity="0"/>
+                </linearGradient>
+                <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.35"/>
+                  <stop offset="100%" stop-color="#22d3ee" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+
+              <!-- Grid -->
+              <g opacity=".15">
+                <line x1="0" y1="40" x2="600" y2="40" stroke="currentColor"/>
+                <line x1="0" y1="80" x2="600" y2="80" stroke="currentColor"/>
+                <line x1="0" y1="120" x2="600" y2="120" stroke="currentColor"/>
+              </g>
+
+              <!-- Views line -->
+              <polyline fill="none" stroke="#818cf8" stroke-width="3" points="0,110 80,100 160,90 240,70 320,75 400,55 480,65 600,40"/>
+              <polygon fill="url(#g1)" points="0,110 80,100 160,90 240,70 320,75 400,55 480,65 600,40 600,160 0,160"/>
+
+              <!-- Money line -->
+              <polyline fill="none" stroke="#22d3ee" stroke-width="3" points="0,130 80,125 160,118 240,105 320,98 400,85 480,78 600,68"/>
+              <polygon fill="url(#g2)" points="0,130 80,125 160,118 240,105 320,98 400,85 480,78 600,68 600,160 0,160"/>
+            </svg>
+
+            <div class="mt-2 flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
+              <span>Last 8 weeks</span>
+              <span>Hover for details</span>
+            </div>
+          </div>
+
+          <!-- Suggestions -->
+          <div class="mt-5 grid sm:grid-cols-2 gap-3">
+            <div class="rounded-2xl border border-slate-200 dark:border-white/10 p-4">
+              <div class="flex items-center gap-2">
+                <span class="inline-flex h-7 w-7 items-center justify-center rounded-xl bg-brand-500/10 text-brand-700 dark:text-brand-300">
+                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                </span>
+                <p class="text-sm font-semibold">AI suggestion</p>
+              </div>
+              <p class="mt-2 text-xs text-slate-600 dark:text-slate-300">Add a 7-day action plan to your last story to increase saves by ~12%.</p>
+              <button class="mt-3 w-full rounded-2xl bg-slate-900 text-white dark:bg-white dark:text-slate-900 px-3 py-1.5 text-xs font-semibold">Apply now</button>
+            </div>
+
+            <div class="rounded-2xl border border-slate-200 dark:border-white/10 p-4">
+              <div class="flex items-center gap-2">
+                <span class="inline-flex h-7 w-7 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-700 dark:text-emerald-300">
+                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 6L9 17l-5-5"/></svg>
+                </span>
+                <p class="text-sm font-semibold">Action item</p>
+              </div>
+              <p class="mt-2 text-xs text-slate-600 dark:text-slate-300">Finish “Freelancing in 7 Days” and publish a case study for a 1.4× points boost.</p>
+              <button class="mt-3 w-full rounded-2xl border border-slate-200 dark:border-white/10 px-3 py-1.5 text-xs">Continue</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Content performance table -->
+        <div class="rounded-3xl border border-slate-200 dark:border-white/10 bg-white dark:bg-ink-900">
+          <div class="p-5 border-b border-slate-200 dark:border-white/10 flex items-center justify-between">
+            <h3 class="font-semibold">Your stories — last 30 days</h3>
+            <div class="flex items-center gap-2 text-[11px]">
+              <button class="rounded-xl border border-slate-200 dark:border-white/10 px-2 py-1">Filters</button>
+              <button class="rounded-xl bg-slate-900 text-white dark:bg-white dark:text-slate-900 px-2 py-1">Export</button>
+            </div>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm">
+              <thead class="bg-slate-50 dark:bg-white/5 text-xs uppercase tracking-wide text-slate-500 dark:text-slate-400">
+                <tr>
+                  <th class="text-left px-4 py-2">Title</th>
+                  <th class="text-left px-4 py-2">Views</th>
+                  <th class="text-left px-4 py-2">Saves</th>
+                  <th class="text-left px-4 py-2">Comments</th>
+                  <th class="text-right px-4 py-2">Earnings</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 dark:divide-white/5">
+                <tr class="hover:bg-slate-50 dark:hover:bg-white/5">
+                  <td class="px-4 py-3">
+                    <div class="flex items-center gap-2">
+                      <span class="inline-flex h-6 w-6 items-center justify-center rounded-lg bg-slate-900 text-white dark:bg-white dark:text-slate-900 text-[11px]">#1</span>
+                      <p class="font-medium">From 42% to 92%: my 6-month comeback</p>
+                    </div>
+                  </td>
+                  <td class="px-4 py-3">14.2k</td>
+                  <td class="px-4 py-3">1.1k</td>
+                  <td class="px-4 py-3">312</td>
+                  <td class="px-4 py-3 text-right font-semibold">₹340</td>
+                </tr>
+                <tr class="hover:bg-slate-50 dark:hover:bg-white/5">
+                  <td class="px-4 py-3">
+                    <div class="flex items-center gap-2">
+                      <span class="inline-flex h-6 w-6 items-center justify-center rounded-lg bg-slate-200 dark:bg-white/10 text-[11px]">#2</span>
+                      <p class="font-medium">Daily 90-minute focus routine</p>
+                    </div>
+                  </td>
+                  <td class="px-4 py-3">9.8k</td>
+                  <td class="px-4 py-3">740</td>
+                  <td class="px-4 py-3">189</td>
+                  <td class="px-4 py-3 text-right font-semibold">₹180</td>
+                </tr>
+                <tr class="hover:bg-slate-50 dark:hover:bg-white/5">
+                  <td class="px-4 py-3">
+                    <div class="flex items-center gap-2">
+                      <span class="inline-flex h-6 w-6 items-center justify-center rounded-lg bg-slate-200 dark:bg-white/10 text-[11px]">#3</span>
+                      <p class="font-medium">How I beat phone addiction</p>
+                    </div>
+                  </td>
+                  <td class="px-4 py-3">8.6k</td>
+                  <td class="px-4 py-3">520</td>
+                  <td class="px-4 py-3">142</td>
+                  <td class="px-4 py-3 text-right font-semibold">₹160</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="p-4 text-[11px] text-slate-500 dark:text-slate-400">
+            Tip: stories with checklists earn 1.2–1.6× more saves.
+          </div>
+        </div>
+      </div>
+
+      <!-- Right -->
+      <div class="lg:col-span-4 space-y-5">
+        <div class="rounded-3xl border border-slate-200 dark:border-white/10 bg-white dark:bg-ink-900 p-5">
+          <div class="flex items-center justify-between">
+            <h3 class="font-semibold">Quick actions</h3>
+            <span class="rounded-full bg-brand-500/10 px-2 py-1 text-[11px] text-brand-700 dark:text-brand-300">AI</span>
+          </div>
+
+          <div class="mt-3 space-y-2">
+            <button class="w-full rounded-2xl border border-slate-200 dark:border-white/10 px-3 py-2 text-left text-sm flex items-center justify-between">
+              <span class="flex items-center gap-2">
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 5v14M5 12h14"/></svg>
+                Draft new story
+              </span>
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 18l6-6-6-6"/></svg>
+            </button>
+
+            <button class="w-full rounded-2xl border border-slate-200 dark:border-white/10 px-3 py-2 text-left text-sm flex items-center justify-between">
+              <span class="flex items-center gap-2">
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+                Generate checklist
+              </span>
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 18l6-6-6-6"/></svg>
+            </button>
+
+            <button class="w-full rounded-2xl border border-slate-200 dark:border-white/10 px-3 py-2 text-left text-sm flex items-center justify-between">
+              <span class="flex items-center gap-2">
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 15a4 4 0 01-4 4H7l-4 4V7a4 4 0 014-4h10a4 4 0 014 4z"/></svg>
+                AI feedback on this week’s draft
+              </span>
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 18l6-6-6-6"/></svg>
+            </button>
+
+            <button class="w-full rounded-2xl border border-slate-200 dark:border-white/10 px-3 py-2 text-left text-sm flex items-center justify-between">
+              <span class="flex items-center gap-2">
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M17 21v-2a4 4 0 00-4-4H7a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+                Book office hours
+              </span>
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 18l6-6-6-6"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="rounded-3xl border border-slate-200 dark:border-white/10 bg-white dark:bg-ink-900 p-5">
+          <h3 class="font-semibold">Learning streak</h3>
+          <div class="mt-3">
+            <div class="flex items-end justify-between gap-1">
+              <!-- 14 days -->
+              <div class="flex flex-col items-center gap-1">
+                <div class="h-8 w-3 rounded bg-slate-200 dark:bg-white/10"></div>
+                <span class="text-[10px] text-slate-500 dark:text-slate-400">-6</span>
+              </div>
+              <div class="flex flex-col items-center gap-1">
+                <div class="h-10 w-3 rounded bg-slate-200 dark:bg-white/10"></div>
+                <span class="text-[10px] text-slate-500 dark:text-slate-400">-5</span>
+              </div>
+              <div class="flex flex-col items-center gap-1">
+                <div class="h-6 w-3 rounded bg-slate-200 dark:bg-white/10"></div>
+                <span class="text-[10px] text-slate-500 dark:text-slate-400">-4</span>
+              </div>
+              <div class="flex flex-col items-center gap-1">
+                <div class="h-12 w-3 rounded bg-gradient-to-t from-brand-500 to-neon-500"></div>
+                <span class="text-[10px] text-slate-500 dark:text-slate-400">-3</span>
+              </div>
+              <div class="flex flex-col items-center gap-1">
+                <div class="h-14 w-3 rounded bg-gradient-to-t from-brand-500 to-neon-500"></div>
+                <span class="text-[10px] text-slate-500 dark:text-slate-400">-2</span>
+              </div>
+              <div class="flex flex-col items-center gap-1">
+                <div class="h-16 w-3 rounded bg-gradient-to-t from-brand-500 to-neon-500"></div>
+                <span class="text-[10px] text-slate-500 dark:text-slate-400">-1</span>
+              </div>
+              <div class="flex flex-col items-center gap-1">
+                <div class="h-18 w-3 rounded bg-gradient-to-t from-brand-500 to-neon-500"></div>
+                <span class="text-[10px] text-slate-900 dark:text-white">Today</span>
+              </div>
+            </div>
+
+            <div class="mt-4 flex items-center justify-between text-[11px]">
+              <span class="text-slate-500 dark:text-slate-400">Current streak</span>
+              <span class="font-semibold">6 days</span>
+            </div>
+            <div class="mt-1 h-2 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-white/10">
+              <div class="h-full w-2/3 bg-gradient-to-r from-brand-500 to-neon-500"></div>
+            </div>
+            <p class="mt-2 text-[11px] text-slate-500 dark:text-slate-400">Hit 14 days to unlock a Bonus Kit.</p>
+          </div>
+        </div>
+
+        <div class="rounded-3xl border border-slate-200 dark:border-white/10 bg-white dark:bg-ink-900 p-5">
+          <h3 class="font-semibold">Next payout</h3>
+          <div class="mt-3 rounded-2xl bg-slate-50 dark:bg-white/5 p-3">
+            <div class="flex items-center justify-between">
+              <p class="text-[11px] text-slate-500 dark:text-slate-400">Estimated</p>
+              <p class="font-mono">₹420</p>
+            </div>
+            <div class="mt-2 h-2 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-white/10">
+              <div class="h-full w-[55%] bg-gradient-to-r from-brand-500 to-neon-500"></div>
+            </div>
+            <p class="mt-2 text-[11px] text-slate-500 dark:text-slate-400">Payout on Sunday 11:30 IST via UPI.</p>
+          </div>
+
+          <div class="mt-4 flex items-center gap-2">
+            <button class="flex-1 rounded-2xl bg-slate-900 text-white dark:bg-white dark:text-slate-900 px-3 py-2 text-sm font-semibold">Withdraw</button>
+            <button class="rounded-2xl border border-slate-200 dark:border-white/10 px-3 py-2 text-sm">History</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Final CTA -->
+<section class="relative overflow-hidden">
+  <div class="pointer-events-none absolute inset-0 -z-10">
+    <div class="absolute -top-24 -right-24 h-80 w-80 rounded-full bg-brand-500/25 blur-3xl"></div>
+    <div class="absolute -bottom-24 -left-24 h-96 w-96 rounded-full bg-neon-500/20 blur-3xl"></div>
+  </div>
+
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 lg:py-24">
+    <div class="rounded-3xl border border-slate-200 dark:border-white/10 bg-white/70 dark:bg-white/5 p-8 lg:p-12 text-center glass">
+      <p class="text-xs font-semibold uppercase tracking-[0.2em] text-brand-600 dark:text-brand-400">Get started today</p>
+      <h2 class="mt-2 font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight">
+        Learn. Share. <span class="gradient-text">Earn.</span>
+      </h2>
+      <p class="mx-auto mt-3 max-w-2xl text-slate-600 dark:text-slate-300">
+        Publish your first story, finish your first module, and invite friends. Momentum compounds—so do your earnings.
+      </p>
+
+      <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
+        <button id="finalJoin" class="shine relative inline-flex items-center gap-2 rounded-2xl bg-gradient-to-r from-brand-600 to-neon-500 px-6 py-3 text-base font-semibold text-white shadow-glow">
+          Join LearnLoop — It’s free
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 12h14"/><path d="M13 5l7 7-7 7"/></svg>
+        </button>
+        <button class="inline-flex items-center gap-2 rounded-2xl border border-slate-300 dark:border-white/15 bg-white/70 dark:bg-white/5 px-6 py-3 text-base font-semibold hover:bg-white dark:hover:bg-white/10">
+          See how earnings work
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 3"/></svg>
+        </button>
+      </div>
+
+      <div class="mx-auto mt-6 flex max-w-xl flex-wrap items-center justify-center gap-2 text-[11px] text-slate-500 dark:text-slate-400">
+        <span class="rounded-full border border-slate-200 dark:border-white/10 px-2 py-1">No credit card for trial</span>
+        <span class="rounded-full border border-slate-200 dark:border-white/10 px-2 py-1">Cancel anytime</span>
+        <span class="rounded-full border border-slate-200 dark:border-white/10 px-2 py-1">Keep your downloads</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="border-t border-slate-200 dark:border-white/5 bg-white dark:bg-ink-900">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12">
+    <div class="grid gap-10 md:grid-cols-12">
+      <div class="md:col-span-4">
+        <a href="#" class="flex items-center gap-3">
+          <div class="relative h-9 w-9 overflow-hidden rounded-2xl bg-gradient-to-br from-brand-500 to-neon-500">
+            <svg viewBox="0 0 24 24" class="absolute inset-0 m-auto h-5 w-5 text-white" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+            </svg>
+          </div>
+          <div class="leading-tight">
+            <p class="text-[11px] uppercase tracking-[0.25em] text-slate-500 dark:text-slate-400">Student Platform</p>
+            <p class="font-display text-lg font-bold">Learn<span class="gradient-text">Loop</span></p>
+          </div>
+        </a>
+        <p class="mt-3 text-sm text-slate-600 dark:text-slate-300">A modern place for students to learn, share stories, access quality study materials, and earn from their knowledge.</p>
+
+        <div class="mt-4 flex items-center gap-2">
+          <a href="#" class="inline-flex h-9 w-9 items-center justify-center rounded-2xl border border-slate-200 dark:border-white/10 hover:bg-slate-50 dark:hover:bg-white/5">
+            <!-- X/Twitter -->
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2H21l-6.52 7.45L22 22h-6.93l-4.32-5.66L5.1 22H2.34l7-8L2 2h7.08l3.9 5.09L18.244 2Zm-1.14 18h1.68L7.46 4h-1.7l12.338 16Z"/></svg>
+          </a>
+          <a href="#" class="inline-flex h-9 w-9 items-center justify-center rounded-2xl border border-slate-200 dark:border-white/10 hover:bg-slate-50 dark:hover:bg-white/5">
+            <!-- Instagram -->
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor"><path d="M7 2h10a5 5 0 015 5v10a5 5 0 01-5 5H7a5 5 0 01-5-5V7a5 5 0 015-5Zm0 2a3 3 0 00-3 3v10a3 3 0 003 3h10a3 3 0 003-3V7a3 3 0 00-3-3H7Zm5 2a5 5 0 110 10 5 5 0 010-10Zm0 2a3 3 0 100 6 3 3 0 000-6Zm5.5-1.5a1.25 1.25 0 110 2.5 1.25 1.25 0 010-2.5Z"/></svg>
+          </a>
+          <a href="#" class="inline-flex h-9 w-9 items-center justify-center rounded-2xl border border-slate-200 dark:border-white/10 hover:bg-slate-50 dark:hover:bg-white/5">
+            <!-- YouTube -->
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor"><path d="M23 12.04a9.8 9.8 0 00-.28-2.5c-.32-1.6-1.9-2.88-3.5-3.2A91.3 91.3 0 0012 5.9a91.3 91.3 0 00-7.22.44c-1.6.32-3.18 1.6-3.5 3.2a9.8 9.8 0 00-.28 2.5c0 .86.07 1.72.28 2.58.32 1.6 1.9 2.88 3.5 3.2A91.3 91.3 0 0012 18.1a91.3 91.3 0 007.22-.44c1.6-.32 3.18-1.6 3.5-3.2.22-.86.28-1.72.28-2.58ZM9.75 15.5V8.5L16 12l-6.25 3.5Z"/></svg>
+          </a>
+          <a href="#" class="inline-flex h-9 w-9 items-center justify-center rounded-2xl border border-slate-200 dark:border-white/10 hover:bg-slate-50 dark:hover:bg-white/5">
+            <!-- LinkedIn -->
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5C4.98 4.88 3.88 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.5 8.5h4V23h-4V8.5zm7 0h3.8v2h.05c.53-1 1.82-2.05 3.75-2.05 4 0 4.74 2.63 4.74 6.05V23h-4v-6.5c0-1.55-.03-3.55-2.16-3.55-2.16 0-2.5 1.7-2.5 3.44V23h-4V8.5z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="md:col-span-2">
+        <p class="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">Product</p>
+        <ul class="mt-3 space-y-2 text-sm">
+          <li><a href="#stories" class="hover:underline">Stories</a></li>
+          <li><a href="#business" class="hover:underline">Business & Skills</a></li>
+          <li><a href="#study" class="hover:underline">Study Zone</a></li>
+          <li><a href="#earn" class="hover:underline">Earn System</a></li>
+          <li><a href="#premium" class="hover:underline">Premium</a></li>
+        </ul>
+      </div>
+
+      <div class="md:col-span-2">
+        <p class="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">Company</p>
+        <ul class="mt-3 space-y-2 text-sm">
+          <li><a href="#" class="hover:underline">About</a></li>
+          <li><a href="#" class="hover:underline">Careers</a></li>
+          <li><a href="#" class="hover:underline">Press</a></li>
+          <li><a href="#" class="hover:underline">Brand</a></li>
+          <li><a href="#" class="hover:underline">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="md:col-span-2">
+        <p class="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">Resources</p>
+        <ul class="mt-3 space-y-2 text-sm">
+          <li><a href="#" class="hover:underline">Help Center</a></li>
+          <li><a href="#" class="hover:underline">Community</a></li>
+          <li><a href="#" class="hover:underline">Status</a></li>
+          <li><a href="#" class="hover:underline">Blog</a></li>
+          <li><a href="#" class="hover:underline">Changelog</a></li>
+        </ul>
+      </div>
+
+      <div class="md:col-span-2">
+        <p class="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">Legal</p>
+        <ul class="mt-3 space-y-2 text-sm">
+          <li><a href="#" class="hover:underline">Terms</a></li>
+          <li><a href="#" class="hover:underline">Privacy</a></li>
+          <li><a href="#" class="hover:underline">Security</a></li>
+          <li><a href="#" class="hover:underline">Cookies</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-slate-200 dark:border-white/5 pt-6 text-xs text-slate-500 dark:text-slate-400">
+      <p>© <span id="year"></span> LearnLoop. Made for students, by students.</p>
+      <div class="flex items-center gap-3">
+        <span class="inline-flex items-center gap-1">
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 1v22M1 12h22"/></svg>
+          All systems operational
+        </span>
+        <span>•</span>
+        <button id="openCookie" class="underline">Cookie preferences</button>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Modals -->
+<!-- Search -->
+<div id="searchModal" class="fixed inset-0 z-[60] hidden">
+  <div class="absolute inset-0 bg-black/40 backdrop-blur-sm"></div>
+  <div class="relative mx-auto mt-20 w-[min(720px,92vw)] overflow-hidden rounded-3xl border border-slate-200 dark:border-white/10 bg-white dark:bg-ink-900 shadow-2xl">
+    <div class="p-4 border-b border-slate-200 dark:border-white/10">
+      <div class="flex items-center gap-2">
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input id="searchInput" class="w-full bg-transparent outline-none placeholder:text-slate-400" placeholder="Search stories, modules, notes…" autofocus />
+        <button id="closeSearch" class="rounded-xl border border-slate-200 dark:border-white/10 px-2 py-1 text-xs">ESC</button>
+      </div>
+    </div>
+    <div class="max-h-96 overflow-y-auto p-3">
+      <div class="grid gap-2">
+        <button class="search-suggestion flex items-center justify-between rounded-2xl border border-slate-200 dark:border-white/10 p-3 text-left hover:bg-slate-50 dark:hover:bg-white/5">
+          <span class="text-sm">From 42% to 92%: my 6-month comeback</span>
+          <span class="text-[11px] text-slate-500">Story</span>
+        </button>
+        <button class="search-suggestion flex items-center justify-between rounded-2xl border border-slate-200 dark:border-white/10 p-3 text-left hover:bg-slate-50 dark:hover:bg-white/5">
+          <span class="text-sm">Start Freelancing in 7 Days</span>
+          <span class="text-[11px] text-slate-500">Module</span>
+        </button>
+        <button class="search-suggestion flex items-center justify-between rounded-2xl border border-slate-200 dark:border-white/10 p-3 text-left hover:bg-slate-50 dark:hover:bg-white/5">
+          <span class="text-sm">Class 10 Science One-Shot Notes</span>
+          <span class="text-[11px] text-slate-500">PDF</span>
+        </button>
+        <button class="search-suggestion flex items-center justify-between rounded-2xl border border-slate-200 dark:border-white/10 p-3 text-left hover:bg-slate-50 dark:hover:bg-white/5">
+          <span class="text-sm">PYQ Recurrence Pack (Physics)</span>
+          <span class="text-[11px] text-slate-500">Paid</span>
+        </button>
+      </div>
+      <div class="mt-4 text-center text-[11px] text-slate-500 dark:text-slate-400">
+        Press <kbd class="rounded bg-slate-100 dark:bg-white/10 px-1.5 py-0.5">↑</kbd> <kbd class="rounded bg-slate-100 dark:bg-white/10 px-1.5 py-0.5">↓</kbd> to navigate, <kbd class="rounded bg-slate-100 dark:bg-white/10 px-1.5 py-0.5">Enter</kbd> to select.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Auth Modal -->
+<div id="authModal" class="fixed inset-0 z-[60] hidden">
+  <div class="absolute inset-0 bg-black/50 backdrop-blur-sm"></div>
+  <div class="relative mx-auto mt-12 w-[min(520px,92vw)] overflow-hidden rounded-3xl border border-slate-200 dark:border-white/10 bg-white dark:bg-ink-900 shadow-2xl">
+    <div class="p-5 border-b border-slate-200 dark:border-white/10 flex items-center justify-between">
+      <div>
+        <p class="text-xs uppercase tracking-wide text-slate-500 dark:text-slate-400" id="authTitle">Create your account</p>
+        <h3 class="font-display text-xl font-bold" id="authSubtitle">Join LearnLoop</h3>
+      </div>
+      <button id="closeAuth" class="rounded-2xl border border-slate-200 dark:border-white/10 p-2">
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <div class="p-5 space-y-3">
+      <button id="googleBtn" class="w-full rounded-2xl border border-slate-200 dark:border-white/10 px-4 py-2.5 text-sm font-semibold flex items-center justify-center gap-2 hover:bg-slate-50 dark:hover:bg-white/5">
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor"><path d="M21.8 10.3H12v3.4h5.5c-.2 1.2-1.6 3.5-5.5 3.5-3.3 0-6-2.7-6-6s2.7-6 6-6c1.9 0 3.1.8 3.8 1.5l2.6-2.5C16.5 2.9 14.3 2 12 2 6.5 2 2 6.5 2 12s4.5 10 10 10c5.8 0 9.6-4 9.6-9.6 0-.6-.1-1.1-.2-1.6z"/></svg>
+        Continue with Google
+      </button>
+
+      <div class="relative py-2">
+        <div class="absolute inset-0 flex items-center">
+          <div class="w-full border-t border-slate-200 dark:border-white/10"></div>
+        </div>
+        <div class="relative flex justify-center text-[11px] uppercase tracking-wide">
+          <span class="bg-white dark:bg-ink-900 px-2 text-slate-500 dark:text-slate-400">or</span>
+        </div>
+      </div>
+
+      <div class="space-y-3">
+        <div>
+          <label class="text-xs font-semibold text-slate-600 dark:text-slate-300">Email</label>
+          <input id="emailInput" type="email" class="mt-1 w-full rounded-2xl border border-slate-200 dark:border-white/10 bg-transparent px-3 py-2.5 text-sm outline-none ring-ink focus:ring-2" placeholder="you@example.com">
+        </div>
+        <div>
+          <label class="text-xs font-semibold text-slate-600 dark:text-slate-300">Password</label>
+          <input id="passInput" type="password" class="mt-1 w-full rounded-2xl border border-slate-200 dark:border-white/10 bg-transparent px-3 py-2.5 text-sm outline-none ring-ink focus:ring-2" placeholder="Create a password">
+          <p class="mt-1 text-[11px] text-slate-500 dark:text-slate-400">Use 8+ characters with a number.</p>
+        </div>
+
+        <div class="flex items-center justify-between text-xs">
+          <label class="inline-flex items-center gap-2">
+            <input type="checkbox" class="h-4 w-4 accent-brand-600">
+            I agree to the Terms & Privacy
+          </label>
+          <button id="toggleAuth" class="text-brand-600 dark:text-brand-400 underline">Have an account? Log in</button>
+        </div>
+
+        <button id="authSubmit" class="w-full rounded-2xl bg-gradient-to-r from-brand-600 to-neon-500 py-3 text-sm font-semibold text-white">Create account</button>
+      </div>
+
+      <p class="text-[11px] text-slate-500 dark:text-slate-400 text-center">By continuing, you agree to receive product emails. Unsubscribe anytime.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div id="toast" class="fixed bottom-4 right-4 z-[70] hidden">
+  <div class="flex items-center gap-2 rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-ink-900 px-4 py-2.5 text-sm shadow-lg">
+    <span id="toastIcon" class="inline-flex h-6 w-6 items-center justify-center rounded-xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-300">
+      <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 6L9 17l-5-5"/></svg>
+    </span>
+    <span id="toastMsg">Copied to clipboard</span>
+  </div>
+</div>
+
+<!-- Cookie banner -->
+<div id="cookieBanner" class="fixed bottom-0 inset-x-0 z-[65] hidden">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-4">
+    <div class="rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-ink-900 p-4 flex flex-wrap items-center justify-between gap-3">
+      <p class="text-xs text-slate-600 dark:text-slate-300">We use cookies to improve your experience and measure product usage. You can manage preferences anytime.</p>
+      <div class="flex items-center gap-2 text-xs">
+        <button id="cookieCustomize" class="rounded-2xl border border-slate-200 dark:border-white/10 px-3 py-1.5">Customize</button>
+        <button id="cookieAccept" class="rounded-2xl bg-slate-900 text-white dark:bg-white dark:text-slate-900 px-3 py-1.5">Accept all</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Year
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Theme toggle
+  const root = document.documentElement;
+  const themeToggle = document.getElementById('themeToggle');
+  const stored = localStorage.getItem('ll-theme');
+  if(stored === 'dark' || (!stored && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+    root.classList.add('dark');
+  }
+  themeToggle?.addEventListener('click', () => {
+    root.classList.toggle('dark');
+    localStorage.setItem('ll-theme', root.classList.contains('dark') ? 'dark' : 'light');
+  });
+
+  // Mobile menu
+  const openMenu = document.getElementById('openMenu');
+  const mobileMenu = document.getElementById('mobileMenu');
+  openMenu?.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+
+  // Dismiss ticker
+  const closeTicker = document.getElementById('closeTicker');
+  closeTicker?.addEventListener('click', () => closeTicker.closest('div').parentElement.parentElement.remove());
+
+  // Search
+  const searchModal = document.getElementById('searchModal');
+  const openSearch = document.getElementById('openSearch');
+  const closeSearch = document.getElementById('closeSearch');
+  const searchInput = document.getElementById('searchInput');
+
+  function openSearchFn(){ searchModal.classList.remove('hidden'); setTimeout(()=>searchInput?.focus(), 0); }
+  function closeSearchFn(){ searchModal.classList.add('hidden'); }
+
+  openSearch?.addEventListener('click', openSearchFn);
+  closeSearch?.addEventListener('click', closeSearchFn);
+  document.addEventListener('keydown', (e)=>{
+    if(e.key === '/' && !e.target.matches('input,textarea')){ e.preventDefault(); openSearchFn(); }
+    if(e.key === 'Escape'){ closeSearchFn(); closeAuthFn(); }
+  });
+  document.querySelectorAll('.search-suggestion').forEach(btn=>{
+    btn.addEventListener('click', ()=> {
+      showToast('Opening result…');
+      closeSearchFn();
+    });
+  });
+
+  // Auth modal
+  const authModal = document.getElementById('authModal');
+  const openLogin = document.getElementById('openLogin');
+  const openSignup = document.getElementById('openSignup');
+  const openLoginM = document.getElementById('openLoginM');
+  const openSignupM = document.getElementById('openSignupM');
+  const closeAuth = document.getElementById('closeAuth');
+  const authTitle = document.getElementById('authTitle');
+  const authSubtitle = document.getElementById('authSubtitle');
+  const toggleAuth = document.getElementById('toggleAuth');
+  const authSubmit = document.getElementById('authSubmit');
+  const googleBtn = document.getElementById('googleBtn');
+  let authMode = 'signup';
+
+  function openAuthFn(mode='signup'){
+    authMode = mode;
+    authModal.classList.remove('hidden');
+    if(authMode === 'login'){
+      authTitle.textContent = 'Welcome back';
+      authSubtitle.textContent = 'Log in to LearnLoop';
+      authSubmit.textContent = 'Log in';
+      toggleAuth.textContent = 'New here? Create account';
+    } else {
+      authTitle.textContent = 'Create your account';
+      authSubtitle.textContent = 'Join LearnLoop';
+      authSubmit.textContent = 'Create account';
+      toggleAuth.textContent = 'Have an account? Log in';
+    }
+  }
+  function closeAuthFn(){ authModal.classList.add('hidden'); }
+
+  openLogin?.addEventListener('click', ()=> openAuthFn('login'));
+  openSignup?.addEventListener('click', ()=> openAuthFn('signup'));
+  openLoginM?.addEventListener('click', ()=> openAuthFn('login'));
+  openSignupM?.addEventListener('click', ()=> openAuthFn('signup'));
+  closeAuth?.addEventListener('click', closeAuthFn);
+  toggleAuth?.addEventListener('click', ()=>{
+    authMode = (authMode === 'login') ? 'signup' : 'login';
+    openAuthFn(authMode);
+  });
+
+  authSubmit?.addEventListener('click', ()=>{
+    const email = document.getElementById('emailInput').value.trim();
+    const pass = document.getElementById('passInput').value.trim();
+    if(!email || !pass){
+      showToast('Please enter email and password','error');
+      return;
+    }
+    showToast(authMode === 'login' ? 'Logged in — welcome back!' : 'Account created — welcome!');
+    closeAuthFn();
+  });
+  googleBtn?.addEventListener('click', ()=>{
+    showToast('Google sign-in would open here (demo).');
+    closeAuthFn();
+  });
+
+  // Toast
+  const toast = document.getElementById('toast');
+  const toastMsg = document.getElementById('toastMsg');
+  const toastIcon = document.getElementById('toastIcon');
+  let toastTimer;
+  function showToast(msg, type='success'){
+    toastMsg.textContent = msg;
+    toast.classList.remove('hidden');
+    toastIcon.className = 'inline-flex h-6 w-6 items-center justify-center rounded-xl ' +
+      (type==='error' ? 'bg-red-500/15 text-red-600 dark:text-red-300' : 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-300');
+    toastIcon.innerHTML = type==='error'
+      ? '<svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M18 6L6 18M6 6l12 12"/></svg>'
+      : '<svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 6L9 17l-5-5"/></svg>';
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(()=> toast.classList.add('hidden'), 2200);
+  }
+
+  // Story filters
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const storyGrid = document.getElementById('storyGrid');
+  filterBtns.forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      filterBtns.forEach(b=>b.classList.remove('bg-slate-900','text-white','dark:bg-white','dark:text-slate-900'));
+      btn.classList.add('bg-slate-900','text-white','dark:bg-white','dark:text-slate-900');
+      const f = btn.dataset.filter;
+      storyGrid.querySelectorAll('article').forEach(card=>{
+        if(f==='all' || card.dataset.cat.includes(f)){
+          card.style.display = '';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    });
+  });
+
+  // Submit story modal (quick demo)
+  document.getElementById('openSubmitStory')?.addEventListener('click', ()=>{
+    showToast('Story editor opened (demo).');
+  });
+  document.getElementById('publishBtn')?.addEventListener('click', ()=>{
+    const title = document.getElementById('storyTitle').value.trim();
+    if(!title){ showToast('Add a title first','error'); return; }
+    showToast('Story published — you earned +580 points!');
+  });
+
+  // Earn simulation
+  document.getElementById('simulateEarn')?.addEventListener('click', ()=>{
+    const v = (Math.random()*6 + 6).toFixed(1);
+    const pts = Math.round((Math.random()*600 + 900));
+    const money = Math.round(pts/12);
+    document.getElementById('simViews').textContent = v + 'k';
+    document.getElementById('simPoints').textContent = pts.toLocaleString();
+    document.getElementById('simMoney').textContent = '₹' + money;
+  });
+
+  // Copy referral
+  document.getElementById('copyRef')?.addEventListener('click', async ()=>{
+    try{
+      await navigator.clipboard.writeText('https://learnloop.app/r/anya7x');
+      showToast('Referral link copied');
+    } catch(e){ showToast('Could not copy','error'); }
+  });
+
+  // Ideas carousel
+  const track = document.getElementById('ideasTrack');
+  document.getElementById('ideasNext')?.addEventListener('click', ()=> track.scrollBy({left: 340, behavior:'smooth'}));
+  document.getElementById('ideasPrev')?.addEventListener('click', ()=> track.scrollBy({left: -340, behavior:'smooth'}));
+
+  // Study filters (grade & subject)
+  const gradeBtns = document.querySelectorAll('.grade-btn');
+  const subjChips = document.querySelectorAll('.subject-chip');
+  const resourceGrid = document.getElementById('resourceGrid');
+  let currentGrade = 'all';
+  let currentSubject = 'all';
+
+  gradeBtns.forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      gradeBtns.forEach(b=>b.classList.remove('bg-slate-900','text-white','dark:bg-white','dark:text-slate-900'));
+      btn.classList.add('bg-slate-900','text-white','dark:bg-white','dark:text-slate-900');
+      currentGrade = btn.dataset.grade;
+      applyResourceFilter();
+    });
+  });
+  subjChips.forEach(chip=>{
+    chip.addEventListener('click', ()=>{
+      subjChips.forEach(c=>c.classList.remove('bg-slate-900','text-white','dark:bg-white','dark:text-slate-900'));
+      chip.classList.add('bg-slate-900','text-white','dark:bg-white','dark:text-slate-900');
+      currentSubject = chip.textContent.trim().toLowerCase();
+      if(currentSubject === 'all') currentSubject = 'all';
+      else if(currentSubject === 'science') currentSubject='science';
+      else if(currentSubject === 'mathematics') currentSubject='mathematics';
+      else if(currentSubject === 'sst') currentSubject='sst';
+      else if(currentSubject === 'english') currentSubject='english';
+      else if(currentSubject === 'physics') currentSubject='physics';
+      else if(currentSubject === 'chemistry') currentSubject='chemistry';
+      else if(currentSubject === 'biology') currentSubject='biology';
+      applyResourceFilter();
+    });
+  });
+  function applyResourceFilter(){
+    resourceGrid.querySelectorAll('[data-grade]').forEach(card=>{
+      const g = card.dataset.grade;
+      const s = card.dataset.subject;
+      const okGrade = (currentGrade==='all' || g===currentGrade);
+      const okSub = (currentSubject==='all' || s===currentSubject);
+      card.style.display = (okGrade && okSub) ? '' : 'none';
+    });
+  }
+
+  // Category chips (business)
+  document.querySelectorAll('.category-chip').forEach(chip=>{
+    chip.addEventListener('click', ()=>{
+      document.querySelectorAll('.category-chip').forEach(c=>c.classList.remove('bg-slate-900','text-white','dark:bg-white','dark:text-slate-900'));
+      chip.classList.add('bg-slate-900','text-white','dark:bg-white','dark:text-slate-900');
+      showToast('Filtered modules (demo).');
+    });
+  });
+
+  // Billing toggle
+  const toggleBilling = document.getElementById('toggleBilling');
+  const priceMain = document.getElementById('priceMain');
+  let monthly = true;
+  toggleBilling?.addEventListener('click', ()=>{
+    monthly = !monthly;
+    toggleBilling.textContent = monthly ? 'Monthly' : 'Annual';
+    priceMain.textContent = monthly ? '₹299' : '₹1,799';
+  });
+
+  // Payment mock
+  document.getElementById('payBtn')?.addEventListener('click', ()=>{
+    showToast('Checkout opened (demo).');
+  });
+
+  // CTA buttons
+  document.getElementById('ctaJoin')?.addEventListener('click', ()=> openAuthFn('signup'));
+  document.getElementById('ctaExplore')?.addEventListener('click', ()=> {
+    document.getElementById('stories')?.scrollIntoView({behavior:'smooth'});
+  });
+  document.getElementById('finalJoin')?.addEventListener('click', ()=> openAuthFn('signup'));
+
+  // Cookie banner
+  const cookieBanner = document.getElementById('cookieBanner');
+  const cookieAccept = document.getElementById('cookieAccept');
+  const cookieCustomize = document.getElementById('cookieCustomize');
+  const openCookie = document.getElementById('openCookie');
+
+  function showCookie(){ cookieBanner.classList.remove('hidden'); }
+  function hideCookie(){ cookieBanner.classList.add('hidden'); }
+
+  if(!localStorage.getItem('ll-cookie')) showCookie();
+
+  cookieAccept?.addEventListener('click', ()=>{
+    localStorage.setItem('ll-cookie','accepted');
+    hideCookie();
+    showToast('Cookies accepted.');
+  });
+  cookieCustomize?.addEventListener('click', ()=>{
+    showToast('Cookie preferences (demo).');
+    hideCookie();
+  });
+  openCookie?.addEventListener('click', showCookie);
+</script>
+</body>
+</html>
